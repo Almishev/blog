@@ -47,6 +47,18 @@ eleventyNavigation:
     margin: 60px;
   }
 
+.made h2,
+.made h3 {
+  margin-top: 1.15rem;
+}
+.made > :first-child {
+  margin-top: 0;
+}
+.made h2 + h3,
+.made h3 + p {
+  margin-top: 0.4rem;
+}
+
 
 
 </style>
@@ -55,6 +67,14 @@ eleventyNavigation:
   <h1 id="home-h">Готови темплейти</h1>
   <p class="responsive-heading">Може  да се възползвате от хиляди готови темплейти, подходящи за вашия бизнес </p>
   {% image './src/images/digital-agency3.jpg', 'оферти за изработка на уебсайт', '', 'lazy', '(max-width: 400px) 400px, (max-width: 850px) 850px, 1920px'%}
+</section>
+
+<section class="container made" style="margin: 2rem auto 1rem; max-width: 50rem;">
+  <h2>Направено</h2>
+  <h3>Онлайн магазин</h3>
+  <p>Клиентът разглежда продукти, слага в количка и поръчва. Има и акаунт. Собственикът управлява продукти, категории и поръчки от отделен панел.</p>
+  <h3>Туристическа агенция</h3>
+  <p>Сайтът показва екскурзии, дестинации и категории. Формата събира записването. Собственикът добавя и спира екскурзии от отделен панел.</p>
 </section>
 
 <!-- ============================================ -->

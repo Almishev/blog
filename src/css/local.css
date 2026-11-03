@@ -762,3 +762,23 @@
     font-weight: 600 !important;
   }
 }
+
+.copy-block h2,
+.copy-block h3 {
+  margin-top: 1.15rem;
+}
+.copy-block > :first-child {
+  margin-top: 0;
+}
+.copy-block h2 + p,
+.copy-block h3 + p {
+  margin-top: 0.4rem;
+}
+.copy-block h2 + h3 {
+  margin-top: 0.5rem;
+}
+.copy-block p + p,
+.copy-block p + ul,
+.copy-block ul + p {
+  margin-top: 0.7rem;
+}

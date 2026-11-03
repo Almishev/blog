@@ -142,6 +142,10 @@
   margin: 0 0 0.75rem;
 }
 
+.sw-home h2:not(:first-child) {
+  margin-top: 2.25rem;
+}
+
 .sw-home > p {
   max-width: 42rem;
   margin: 0 auto;
@@ -160,6 +164,10 @@
   .sw-grid,
   .sw-home-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sw-home-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
