@@ -3,6 +3,7 @@ const eleventyNavigationPlugin = require('@11ty/eleventy-navigation');
 const { DateTime } = require('luxon');
 const Image = require('@11ty/eleventy-img');
 const path = require('path');
+const fs = require('fs');
 
 // allows the use of {% image... %} to create responsive, optimised images
 // CHANGE DEFAULT MEDIA QUERIES AND WIDTHS
@@ -65,6 +66,39 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.setBrowserSyncConfig({
     open: true,
     files: './public/css/**/*.css',
+    middleware: [
+      function (req, res, next) {
+        if (req.method !== 'GET') {
+          next();
+          return;
+        }
+
+        const requestPath = decodeURIComponent(req.url.split('?')[0]);
+        if (path.extname(requestPath)) {
+          next();
+          return;
+        }
+
+        const publicPath = path.join('public', requestPath);
+        const hasRoute = fs.existsSync(publicPath) ||
+          fs.existsSync(path.join(publicPath, 'index.html'));
+
+        if (hasRoute) {
+          next();
+          return;
+        }
+
+        const notFoundPath = path.resolve('public', '404.html');
+        if (!fs.existsSync(notFoundPath)) {
+          next();
+          return;
+        }
+
+        res.statusCode = 404;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        fs.createReadStream(notFoundPath).pipe(res);
+      },
+    ],
   });
 
   // allows the {% image %} shortcode to be used for optimised iamges (in webp if possible)

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 522 581" role="img" aria-labelledby="title description">
+  <title id="title">Грешка 404</title>
+  <desc id="description">Илюстрация на изгубена папка с код 404.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff9df"/>
+      <stop offset="1" stop-color="#ffb914"/>
+    </linearGradient>
+  </defs>
+  <rect width="522" height="581" rx="24" fill="#fff"/>
+  <circle cx="261" cy="292" r="206" fill="url(#bg)" opacity=".35"/>
+  <circle cx="261" cy="292" r="166" fill="none" stroke="#ffb914" stroke-width="3" stroke-dasharray="10 16" opacity=".7"/>
+
+  <g transform="translate(112 158)">
+    <path d="M35 94h230l34 238H1L35 94Z" fill="#1e1e1e"/>
+    <path d="M35 94l31-56h126l18 56" fill="#343434" stroke="#1e1e1e" stroke-width="8"/>
+    <path d="M1 332h298" stroke="#111" stroke-width="14" stroke-linecap="round"/>
+    <path d="M54 126h192l24 166H30l24-166Z" fill="#fff" stroke="#ffb914" stroke-width="8"/>
+    <path d="M94 126l-28 166M208 126l28 166" fill="none" stroke="#ffb914" stroke-width="5" opacity=".55"/>
+
+    <g fill="#1e1e1e" font-family="Arial, sans-serif" font-weight="900" text-anchor="middle">
+      <text x="150" y="246" font-size="112">404</text>
+    </g>
+  </g>
+
+  <g transform="translate(386 92)">
+    <circle r="56" fill="#ffb914"/>
+    <path d="M-18 2h36M0-16v36" stroke="#1e1e1e" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>
