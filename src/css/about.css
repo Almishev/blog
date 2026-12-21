@@ -1,3 +1,43 @@
+/* Match the localized About pages' portrait and biography layout. */
+.about-profile {
+  display: grid;
+  grid-template-columns: minmax(7rem, 9.5rem) 1fr;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  width: min(92%, 58rem);
+  margin: 2rem auto 0;
+}
+.about-profile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: .75rem;
+  object-fit: cover;
+}
+.about-profile h2 {
+  margin: 0 0 .75rem;
+}
+.about-profile p {
+  margin: 0;
+  line-height: 1.6;
+}
+.about-profile p + p {
+  margin-top: .75rem;
+}
+body.dark-mode .about-profile h2,
+body.dark-mode .about-profile p {
+  color: #fff;
+}
+@media (max-width: 32rem) {
+  .about-profile {
+    grid-template-columns: 1fr;
+  }
+  .about-profile img {
+    width: min(100%, 12rem);
+  }
+}
+
 /*-- -------------------------- -->
 <---       Side By Side         -->
 <--- -------------------------- -*/
@@ -17,11 +57,8 @@
     row-gap: 2.5rem;
   }
   #sbs .cs-left {
-    /* scaling the font size with the view width */
-    font-size: min(2.31vw, .7em);
-    /* using ems so we can use font size to scale the whole section */
-    width: 39.4375em;
-    height: 39.75em;
+    width: min(100%, 24rem);
+    aspect-ratio: 4 / 5;
     position: relative;
   }
   #sbs .cs-picture {
@@ -41,20 +78,12 @@
     object-fit: cover;
   }
   #sbs .cs-picture1 {
-    width: 32.625em;
-    height: 36.3125em;
-    left: 0;
-    top: 0;
-  }
-  #sbs .cs-picture2 {
-    width: 25.875em;
-    height: 25em;
-    background-color: #fff;
-    box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 40px;
-    /* 6px - 12px */
-    border: clamp(0.375em, 1.5vw, 0.75em) solid #ffffff;
-    right: 0;
-    bottom: 0;
+    width: min(100%, 17rem);
+    aspect-ratio: 154 / 199;
+    height: auto;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
   #sbs .cs-right {
     margin: auto;
@@ -144,7 +173,6 @@
     gap: 3.25rem;
   }
   #sbs .cs-left {
-    font-size: min(1.2vw, 1em);
     flex: none;
   }
   #sbs .cs-right {
@@ -156,11 +184,6 @@
   body.dark-mode #sbs .cs-left:before,
   body.dark-mode #sbs .cs-left:after {
     background: var(--accent);
-  }
-  body.dark-mode #sbs .cs-picture2 {
-    background-color: var(--dark);
-    /* 6px - 12px */
-    border: clamp(0.375em, 1.5vw, 0.75em) solid var(--dark);
   }
   body.dark-mode #sbs .cs-topper {
     color: var(--primaryLight);
@@ -300,4 +323,83 @@
   body.dark-mode #cta:after {
     display: none;
   }
+}
+
+.about-details {
+  padding: var(--sectionPadding);
+}
+.about-details--projects {
+  padding-top: 0;
+}
+.about-details__container {
+  width: 100%;
+  max-width: 80rem;
+  margin: auto;
+}
+.about-details__intro {
+  max-width: 54rem;
+  margin: 0 auto 2rem;
+}
+.about-details__intro .cs-topper {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--primaryDark);
+  font-size: var(--topperFontSize);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.about-details__intro .cs-title {
+  margin: 0 0 1rem;
+  color: var(--headerColor);
+  font-size: var(--headerFontSize);
+  font-weight: 900;
+  line-height: 1.2;
+}
+.about-details__intro .cs-text {
+  margin: 0;
+  color: var(--bodyTextColor);
+  font-size: var(--bodyFontSize);
+  line-height: 1.6;
+}
+.about-details__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+.about-details__card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-top: 0.25rem solid var(--primary);
+  border-radius: 0.75rem;
+  background: #f7f7f7;
+}
+.about-details__card h3 {
+  margin: 0 0 0.75rem;
+  color: var(--headerColor);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.about-details__card p {
+  margin: 0;
+  color: var(--bodyTextColor);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.about-details__card .about-details__period {
+  margin-bottom: 0.5rem;
+  color: var(--primaryDark);
+  font-weight: 700;
+}
+body.dark-mode .about-details__intro .cs-topper,
+body.dark-mode .about-details__card .about-details__period {
+  color: var(--primaryShade);
+}
+body.dark-mode .about-details__intro .cs-title,
+body.dark-mode .about-details__intro .cs-text,
+body.dark-mode .about-details__card h3,
+body.dark-mode .about-details__card p {
+  color: #fff;
+}
+body.dark-mode .about-details__card {
+  background: var(--medium);
 }

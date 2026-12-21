@@ -80,6 +80,11 @@ https://youtu.be/UDU38awKQeg
 
 We have a base.html file that has all the code that will be repeated on every page, like the head tag and its meta data, navigation, footer, etc and we use template blocks (like little variables) to insert the content for each page's info into that base file. It loads the content, meta tag info, inserts any extra link tags or other tags that are unique to that page needed to display it properly (like individual page css files), and basically fills in the blanks on the base.html page template.
 
+### Multilingual pages
+Bulgarian pages keep their existing root URLs. Authored Greek and English page copy and the route/navigation map live in `src/_data/i18n.js`; `src/i18n-pages.njk` renders those entries under `/el/` and `/en/`. Add translations there and map them by `key` to make the language selector open the corresponding page. Pages without a translation fall back to that language's homepage.
+
+The shared layout uses each page's language for its document, locale metadata, canonical URL and hreflang links. Place language assets under `src/assets`. Run `npm run build` and `npm run check:i18n` to validate output routes, metadata, switcher links and sitemap entries. The blog archive and the remaining Bulgarian-only resource pages are not translated yet.
+
 # Using the Kit
 <a name="#using-the-kit" />
 

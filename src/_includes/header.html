@@ -1,449 +1,330 @@
-<!-- ============================================ -->
-<!--                 Навигация                    -->
-<!-- ============================================ -->
-{% set navPages = collections.all | eleventyNavigation %}
-
+{% set currentLang = lang or 'bg' %}
+{% set currentRoutes = i18n.routes[translationKey] if translationKey else false %}
 <style>
-#google_translate_element {
-  display: none;  
-}
-  
-.language-switcher {
-    display: flex;
+  .language-switcher {
+    position: relative;
+    flex: none;
+    margin-left: .75rem;
+  }
+  #navigation .language-switcher summary {
+    display: inline-flex;
     align-items: center;
-    margin-left: 10px;
-}
-
-#language-toggle {
-    background-color: #726e7f;
-    border: none;
+    justify-content: center;
+    gap: .3rem;
+    min-width: 4.1rem;
+    min-height: 2rem;
+    padding: .3rem .45rem;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: .3rem;
+    background: rgba(4, 24, 38, .92);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1;
+    list-style: none;
     cursor: pointer;
-    padding: 5px;
-    font-size: 11px;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  #navigation .language-switcher summary::-webkit-details-marker {
+    display: none;
+  }
+  #navigation .language-switcher summary::after {
+    width: .4rem;
+    height: .4rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: "";
+    transform: translateY(-.1rem) rotate(45deg);
+    transition: transform .2s ease;
+  }
+  #navigation .language-switcher[open] summary::after {
+    transform: translateY(.1rem) rotate(225deg);
+  }
+  #navigation .language-switcher summary:hover,
+  #navigation .language-switcher[open] summary {
+    border-color: #ffba19;
+    background: #19384a;
+    color: #fff;
+  }
+  #navigation .language-switcher summary:focus-visible,
+  #navigation .language-switcher a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  #navigation .language-options {
+    position: absolute;
+    top: calc(100% + .4rem);
+    left: 0;
+    z-index: 10001;
+    display: grid;
+    min-width: 100%;
+    gap: .2rem;
+    padding: .35rem;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: .35rem;
+    background: rgba(4, 24, 38, .98);
+    box-shadow: 0 .4rem 1rem rgba(0, 0, 0, .3);
+  }
+  #navigation .language-switcher a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .4rem;
+    min-width: 4.1rem;
+    min-height: 2rem;
+    padding: .35rem .45rem;
+    border: 1px solid transparent;
+    border-radius: .25rem;
+    background: transparent;
+    color: #fff;
+    text-decoration: none;
+    font-size: .8rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  #navigation .language-switcher a:hover {
+    border-color: #ffba19;
+    background: #19384a;
+    color: #fff;
+  }
+  #navigation .language-switcher a[aria-current="page"] {
+    border-color: #ffba19;
+    background: #ffba19;
+    color: #111;
+  }
+  .language-switcher img {
+    width: 20px;
+    height: 15px;
+    object-fit: cover;
+    flex: none;
+  }
+  @media only screen and (max-width: 1023px) {
+    .language-switcher {
+      margin-left: .25rem;
+    }
+    #navigation .language-switcher summary,
+    #navigation .language-switcher a {
+      min-width: 3.75rem;
+      min-height: 2rem;
+      padding: .3rem .35rem;
+      font-size: .75rem;
+    }
+  }
+  #navigation #navbar-menu .mega-menu {
+    position: relative;
+  }
+  #navigation #navbar-menu .mega-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    color: #fff;
+    cursor: pointer;
+    font-size: clamp(.875rem, 1.5vw, 1.125rem);
+    font-weight: 700;
+    line-height: 1.2;
+    list-style: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  body.scroll:not(.dark-mode) #navigation #navbar-menu .mega-menu > summary {
+    color: #1a1a1a;
+  }
+  body.scroll:not(.dark-mode) #navigation #navbar-menu .mega-menu > summary:hover,
+  body.scroll:not(.dark-mode) #navigation #navbar-menu .mega-menu > summary:focus-visible,
+  body.scroll:not(.dark-mode) #navigation #navbar-menu .mega-menu > summary.active {
+    color: var(--primary);
+  }
+  #navigation #navbar-menu .mega-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+  #navigation #navbar-menu .mega-menu > summary::after {
+    width: .38rem;
+    height: .38rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    content: "";
+    transform: translateY(-.1rem) rotate(45deg);
+    transition: transform .2s ease;
+  }
+  #navigation #navbar-menu .mega-menu[open] > summary::after {
+    transform: translateY(.1rem) rotate(225deg);
+  }
+  #navigation #navbar-menu .mega-menu > summary:hover,
+  #navigation #navbar-menu .mega-menu > summary:focus-visible,
+  #navigation #navbar-menu .mega-menu > summary.active {
+    color: var(--primary);
+  }
+  #navigation #navbar-menu .mega-menu > summary:focus-visible,
+  #navigation #navbar-menu .mega-menu-content a:focus-visible {
+    outline: 2px solid #ffba19;
+    outline-offset: 4px;
+  }
+  #navigation #navbar-menu .mega-menu-content {
+    position: absolute;
+    top: calc(100% + .8rem);
+    left: 50%;
+    z-index: 10001;
+    display: grid;
+    min-width: 16rem;
+    max-width: min(22rem, 90vw);
+    gap: .2rem;
+    padding: .5rem;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: .45rem;
+    background: #102b3b;
+    box-shadow: 0 .5rem 1.25rem rgba(0, 0, 0, .35);
+    transform: translateX(-50%);
+  }
+  #navigation #navbar-menu .mega-menu-content a {
     display: flex;
     align-items: center;
-}
-
-/* Mega Menu Styles */
-.mega-menu {
-    position: relative;
-    display: inline-block;
-}
-
-.mega-menu-content {
-    display: none;
-    position: absolute;
-    background-color: #1a1a1a;
-    min-width: 280px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
-    z-index: 1000;
-    border-radius: 8px;
-    padding: 1rem 0;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-top: 10px;
-}
-
-.mega-menu-content::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid #1a1a1a;
-}
-
-/* Hover behavior controlled by JavaScript */
-
-.mega-menu-content a {
-    color: #ffffff !important;
-    padding: 12px 20px;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .65rem .8rem;
+    border-radius: .25rem;
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: left;
     text-decoration: none;
-    display: block;
-    transition: background-color 0.3s;
-    font-size: 14px;
-    border-bottom: 1px solid #333;
-    text-transform: lowercase !important;
-}
-
-.mega-menu-content a:last-child {
-    border-bottom: none;
-}
-
-.mega-menu-content a:hover {
-    background-color: #2d3748;
-    color: #FFBA19;
-}
-
-.mega-menu-content a.active {
-    background-color: #2d3748;
-    color: #FFBA19;
-    font-weight: 600;
-}
-
-
-
-/* Mega menu styles - consistent dark theme for both light and dark modes */
-
-
-
-/* Mobile responsive */
-@media only screen and (max-width: 1023px) {
-  #navigation #navbar-menu ul li a {
-    /*  font-size: 0.8em !important; */
-    line-height: 1.2em !important;
-    letter-spacing: 0 !important;
+    text-transform: none;
+    white-space: normal;
   }
-  #navigation #navbar-menu ul li {
-    margin-bottom: 0.9em !important;
-  }
-  
-  .mega-menu {
-    position: relative;
-    display: block;
-    width: 100%;
-    text-align: center;
-  }
-  
-  .mega-menu-content {
-    position: static;
-    display: none; /* Hidden by default on mobile */
-    box-shadow: none;
-    background-color: transparent;
-    min-width: auto;
-    padding: 0;
-    margin-top: 0.35rem;
-    margin-left: auto;
-    margin-right: auto;
-    transform: none;
-    border-left: none;
-    width: 100% !important;
-    text-align: center;
-    flex-direction: column !important;
-  }
-  
-  .mega-menu-content::before {
+  #navigation #navbar-menu .mega-menu-content a::before {
     display: none;
   }
-  
-  .mega-menu-content a {
-    padding: 0.5rem 0;
-    border-bottom: none;
-    font-size: 0.9em;
-    color: #ffffff !important;
-    text-transform: lowercase !important;
-    display: block !important;
-    margin: 0 auto 0.2rem;
-    width: 100% !important;
-    text-align: center !important;
-    white-space: normal !important;
-    word-wrap: break-word !important;
-    line-height: 1.4 !important;
+  #navigation #navbar-menu .mega-menu-content a.active::before {
+    display: none;
   }
-  
-  /* Force white text for all mega menu items */
-  .mega-menu-content a,
-  .mega-menu-content a:link,
-  .mega-menu-content a:visited {
-    color: #ffffff !important;
-  }
-  
-  /* Additional specificity to override any other CSS */
-  body .mega-menu-content a {
-    color: #ffffff !important;
-  }
-  
-  /* Maximum specificity for mobile */
-  @media only screen and (max-width: 1023px) {
-    .mega-menu-content a,
-    .mega-menu-content a:link,
-    .mega-menu-content a:visited {
-      color: #ffffff !important;
+  @media only screen and (min-width: 64em) {
+    body.scroll #navigation #navbar-menu .mega-menu-content a:not(:hover):not(.active) {
+      color: #fff;
     }
   }
-  
-  .mega-menu-content a:hover {
-    background-color: transparent;
-    color: #FFBA19;
+  #navigation #navbar-menu .mega-menu-content a:hover,
+  #navigation #navbar-menu .mega-menu-content a.active {
+    background: #214456;
+    color: #ffba19;
   }
-  
-  .mega-menu-content a:not(:last-child) {
-    border-bottom: 1px solid rgba(255, 186, 25, 0.2);
+  #navigation #navbar-menu .mega-menu-content a[lang="bg"] .menu-language {
+    flex: none;
+    padding: .15rem .3rem;
+    border-radius: .2rem;
+    background: #ffba19;
+    color: #102b3b;
+    font-size: .65rem;
+    font-weight: 800;
   }
-  
-  .mega-menu-content a.active {
-    background-color: transparent;
-    color: #FFBA19;
-    font-weight: 600;
-  }
-  
-  /* Show submenu when parent is active */
-  .mega-menu.active .mega-menu-content {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: center;
-  }
-
-  #navigation #navbar-menu .mega-menu-content a {
-    text-align: center !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-  }
-
-  #navigation #navbar-menu.open {
-    height: auto;
-    max-height: calc(100dvh - 4.5rem);
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding-bottom: 2rem;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  #navigation #navbar-menu .mega-menu-content a,
-  #navigation #navbar-menu .mega-menu-content a:link,
-  #navigation #navbar-menu .mega-menu-content a:visited {
-    color: #1a1a1a !important;
-  }
-
-  body.dark-mode #navigation #navbar-menu .mega-menu-content a,
-  body.dark-mode #navigation #navbar-menu .mega-menu-content a:link,
-  body.dark-mode #navigation #navbar-menu .mega-menu-content a:visited {
-    color: #fff !important;
-  }
-  
-  body.dark-mode .mega-menu-content {
-    background-color: transparent;
-    border: none;
-  }
-  
-  /* Consistent white text for all themes - overriding all other rules */
-  .mega-menu-content a,
-  .mega-menu-content a:link,
-  .mega-menu-content a:visited {
-    color: #ffffff !important;
-  }
-  
-  .mega-menu-content a:hover {
-    color: #FFBA19 !important;
-  }
-  
-  .mega-menu-content a.active {
-    color: #FFBA19 !important;
-  }
-  
-  /* Force white text regardless of theme */
-  body .mega-menu-content a {
-    color: #ffffff !important;
-  }
-  
-  /* Maximum specificity to override any other CSS */
-  body#navigation nav#navbar-menu ul li div.mega-menu div.mega-menu-content a {
-    color: #ffffff !important;
-  }
-  
-  /* Additional specificity for mobile */
   @media only screen and (max-width: 1023px) {
-    body#navigation nav#navbar-menu ul li div.mega-menu div.mega-menu-content a {
-      color: #ffffff !important;
+    #navigation #navbar-menu .mega-menu > summary {
+      color: #000;
+      font-size: 1.1875rem;
+      justify-content: center;
+    }
+    body.dark-mode #navigation #navbar-menu .mega-menu > summary {
+      color: #fff;
+    }
+    #navigation #navbar-menu .mega-menu-content {
+      position: static;
+      min-width: 0;
+      max-width: none;
+      margin-top: .5rem;
+      transform: none;
+    }
+    #navigation #navbar-menu .mega-menu-content a {
+      justify-content: center;
+      font-size: .9rem;
+    }
+    body:not(.dark-mode) #navigation #navbar-menu .mega-menu-content {
+      border-color: #d6dde2;
+      background: #f5f7f8;
+      box-shadow: 0 .4rem 1rem rgba(0, 0, 0, .12);
+    }
+    body:not(.dark-mode) #navigation #navbar-menu .mega-menu-content a {
+      color: #1a1a1a;
+    }
+    body:not(.dark-mode) #navigation #navbar-menu .mega-menu-content a:hover,
+    body:not(.dark-mode) #navigation #navbar-menu .mega-menu-content a.active {
+      background: #e7ecef;
+      color: var(--primaryDark);
     }
   }
-  
-
-}
 </style>
 
 <div id="navigation">
-    <div aria-hidden="true" class="background-color-div">
-        <!--Този div се използва, за да преодолее проблем с z-index, където отворената
-            #navbar-menu е над #navigation. Тази лента поставя самата себе си
-            #navbar-menu така, че менюто да се появи зад #navigation
-        -->
-    </div>
-    <div class="container">
-        <div class="header-flex" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-            <div class="header-left" style="display: flex; align-items: center;">
-                <a class="logo" aria-label="кликнете, за да отидете на началната страница" href="/">
-                    <img class="light" aria-hidden="true" src="/assets/images/pirin-pixel-yellow.png" decoding="async" alt="Лого на PirinPixel" width="221" height="66">
-                    <img class="dark" aria-hidden="true" src="/assets/images/pirin-pixel-green.png" decoding="async" loading="lazy" alt="Лого на PirinPixel" width="221" height="66">
+  <div aria-hidden="true" class="background-color-div"></div>
+  <div class="container">
+    <div class="header-flex" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+      <div class="header-left" style="display:flex;align-items:center;">
+        <a class="logo" aria-label="{% if currentLang == 'el' %}Αρχική σελίδα{% elif currentLang == 'en' %}Home page{% else %}Начална страница{% endif %}" href="{{ i18n.routes.home[currentLang] }}">
+          <img class="light" aria-hidden="true" src="/assets/images/pirin-pixel-yellow.png" decoding="async" alt="PirinPixel" width="221" height="66">
+          <img class="dark" aria-hidden="true" src="/assets/images/pirin-pixel-green.png" decoding="async" loading="lazy" alt="PirinPixel" width="221" height="66">
+        </a>
+        <details class="language-switcher">
+          <summary aria-label="{{ i18n.ui[currentLang].language }}">
+            {% for language in i18n.languages %}
+              {% if currentLang == language.code %}
+            <img src="{{ language.flag }}" alt="" width="20" height="15">
+            <span>{{ language.shortLabel }}</span>
+              {% endif %}
+            {% endfor %}
+          </summary>
+          <nav class="language-options" aria-label="{{ i18n.ui[currentLang].language }}">
+            {% for language in i18n.languages %}
+              {% set languagePath = currentRoutes[language.code] if currentRoutes and currentRoutes[language.code] else i18n.routes.home[language.code] %}
+              {% if not currentRoutes and language.code == 'bg' %}
+                {% set languagePath = page.url %}
+              {% endif %}
+            <a href="{{ languagePath }}" lang="{{ language.code }}"{% if currentLang == language.code %} aria-current="page"{% endif %} aria-label="{{ language.label }}">
+              <img src="{{ language.flag }}" alt="" width="20" height="15">
+              <span>{{ language.shortLabel }}</span>
+            </a>
+            {% endfor %}
+          </nav>
+        </details>
+      </div>
+      <nav id="navbar-menu" aria-label="{% if currentLang == 'el' %}Κύρια πλοήγηση{% elif currentLang == 'en' %}Main navigation{% else %}Основна навигация{% endif %}">
+        <ul>
+          {% for entry in i18n.navigation[currentLang] %}
+          <li>
+            {% if i18n.megaMenus[entry.key] %}
+              {% set megaMenuActive = translationKey in i18n.megaMenuActiveKeys[entry.key] or page.url in i18n.megaMenuPaths[entry.key] %}
+            <details class="mega-menu" data-menu="{{ entry.key }}">
+              <summary{% if megaMenuActive %} class="active"{% endif %}>{{ entry.label }}</summary>
+              <div class="mega-menu-content">
+                {% for item in i18n.megaMenus[entry.key] %}
+                  {% if not item.availableLanguages or currentLang in item.availableLanguages %}
+                  {% set itemLang = item.lang or currentLang %}
+                  {% set itemPath = item.routes[itemLang] if item.routes[itemLang] else item.routes.bg %}
+                <a href="{{ itemPath }}" lang="{{ itemLang }}"{% if page.url == itemPath %} class="active" aria-current="page"{% endif %}>
+                  <span>{{ item.labels[currentLang] }}</span>
+                  {% if itemLang != currentLang %}<span class="menu-language">BG</span>{% endif %}
                 </a>
-                <button id="language-toggle" style="margin-left: 0.7em;">
-                    <img src="/assets/images/en-flag.png" alt="english website development" width="20" height="15">
-                </button>
-            </div>
-            <nav id="navbar-menu" aria-label="основна навигация">
-                <ul>
-                    {%- for entry in navPages %}
-                        <li style="margin-top: 5px;">
-                            {% if entry.title == "За Хотели" %}
-                                <div class="mega-menu">
-                                    <a 
-                                        {% if entry.url == page.url %} class="active" {% endif %}
-                                        href="{{ entry.url }}"
-                                        title="Дигитална агенция Pirin Pixel - За Хотели"
-                                    >
-                                        За Хотели
-                                    </a>
-                                    <div class="mega-menu-content">
-                                        <a href="/hotels/" {% if page.url == '/hotels/' %} class="active" {% endif %} title="Маркетинг за хотели - Професионални решения">
-                                            Маркетинг за хотели
-                                        </a>
-                                        <a href="/pirinpixel-hotel/" {% if page.url == '/pirinpixel-hotel/' %} class="active" {% endif %} title="Софтуер за хотел">
-                                            Софтуер за хотел
-                                        </a>
-                                        <a href="/hotel-marketing-plan/" {% if page.url == '/hotel-marketing-plan/' %} class="active" {% endif %} title="Маркетинг план - Ръководство и шаблон">
-                                            Маркетинг план
-                                        </a>
-                                        <a href="/hotel-website-workbook/" {% if page.url == '/hotel-website-workbook/' %} class="active" {% endif %} title="Работна тетрадка - Дигитален маркетинг">
-                                            Работна тетрадка
-                                        </a>
-                                        <a href="/hotel-social-media-pack/" {% if page.url == '/hotel-social-media-pack/' %} class="active" {% endif %} title="Социални мрежи - Управление и стратегии">
-                                            Социални мрежи
-                                        </a>
-                                        <a href="/cena-za-reklami/" {% if page.url == '/cena-za-reklami/' %} class="active" {% endif %} title="Цена за Google, Facebook и Instagram реклами">
-                                            Цена за реклами
-                                        </a>
-                                    </div>
-                                </div>
-                            {% elif entry.title == "Софтуер" %}
-                                <div class="mega-menu">
-                                    <a
-                                        {% if page.url == '/software/' or page.url == '/restaurant-pos/' or page.url == '/kiosk/' or page.url == '/skanirane-na-menu/' or page.url == '/shop-pos/' or page.url == '/biznes-softuer/' %} class="active" {% endif %}
-                                        href="{{ entry.url }}"
-                                        title="Софтуер за хотел, ресторант и магазин"
-                                    >
-                                        Софтуер
-                                    </a>
-                                    <div class="mega-menu-content">
-                                        <a href="/software/" {% if page.url == '/software/' %} class="active" {% endif %} title="Софтуер за хотел, ресторант и магазин">
-                                            Каталог Софтуер
-                                        </a>
-                                        <a href="/pirinpixel-hotel/" {% if page.url == '/pirinpixel-hotel/' %} class="active" {% endif %} title="Софтуер за хотел">
-                                            Хотелска система
-                                        </a>
-                                        <a href="/restaurant-pos/" {% if page.url == '/restaurant-pos/' %} class="active" {% endif %} title="Софтуер за ресторант">
-                                           POS Ресторант
-                                        </a>
-                                        <a href="/kiosk/" {% if page.url == '/kiosk/' %} class="active" {% endif %} title="Киоск за ресторант">
-                                            Киоск
-                                        </a>
-                                        <a href="/skanirane-na-menu/" {% if page.url == '/skanirane-na-menu/' %} class="active" {% endif %} title="Сканиране на меню">
-                                            Дигитално меню
-                                        </a>
-                                        <a href="/shop-pos/" {% if page.url == '/shop-pos/' %} class="active" {% endif %} title="Софтуер за магазин">
-                                           POS Магазин
-                                        </a>
-                                        <a href="/biznes-softuer/" {% if page.url == '/biznes-softuer/' %} class="active" {% endif %} title="Бизнес софтуер">
-                                            Бизнес софтуер
-                                        </a>
-                                    </div>
-                                </div>
-                            {% else %}
-                                <a 
-                                    {% if entry.url == page.url %} class="active" {% endif %}
-                                    href="{{ entry.url }}"
-                                    title="Дигитална агенция Pirin Pixel - 
-                                    {% if entry.title == 'Home' %}Начало{% 
-                                    elif entry.title == 'About Us' %}За нас{% 
-                                    elif entry.title == 'Projects' %}Проекти{% 
-                                    elif entry.title == 'Reviews' %}Услуги{% 
-                                    elif entry.title == 'Blog' %}Блог{% 
-                                    elif entry.title == 'Contact' %}Контакт{% 
-                                    else %}{{ entry.title }}{% 
-                                    endif %}"
-                                >
-                                    {% if entry.title == "Home" %}Начало
-                                    {% elif entry.title == "About Us" %}За нас
-                                    {% elif entry.title == "Projects" %}Проекти
-                                    {% elif entry.title == "Reviews" %}Услуги
-                                    {% elif entry.title == "Blog" %}Блог
-                                    {% elif entry.title == "Contact" %}Контакт
-                                    {% else %}{{ entry.title }}
-                                    {% endif %}
-                                </a>
-                            {% endif %}
-                        </li>
-                    {%- endfor %}
-                </ul>
-            </nav>
-            <div class="header-right" style="display: flex; align-items: center; gap: 0.5em;">
-                <button id="dark-mode-toggle">
-                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" style="enable-background:new 0 0 480 480" xml:space="preserve"><path d="M459.782 347.328c-4.288-5.28-11.488-7.232-17.824-4.96-17.76 6.368-37.024 9.632-57.312 9.632-97.056 0-176-78.976-176-176 0-58.4 28.832-112.768 77.12-145.472 5.472-3.712 8.096-10.4 6.624-16.832S285.638 2.4 279.078 1.44C271.59.352 264.134 0 256.646 0c-132.352 0-240 107.648-240 240s107.648 240 240 240c84 0 160.416-42.688 204.352-114.176 3.552-5.792 3.04-13.184-1.216-18.496z"/></svg>
-                    <img class="sun" aria-hidden="true" src="/assets/svgs/sun.svg" decoding="async" alt="Изработка на уебсайт" width="15" height="15">
-                </button>
-                <button class="hamburger-menu" aria-expanded="false" aria-controls="navbar-menu">
-                    <span class="visually-hidden">Меню</span>
-                    <span aria-hidden="true"></span>
-                </button>
-            </div>
-            <span id="google_translate_element"></span>
-        </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </details>
+            {% else %}
+            <a href="{{ i18n.routes[entry.key][currentLang] }}"{% if translationKey == entry.key %} class="active" aria-current="page"{% endif %}>
+              {{ entry.label }}
+            </a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <div class="header-right" style="display:flex;align-items:center;gap:.5em;">
+        <button id="dark-mode-toggle" aria-label="{% if currentLang == 'el' %}Εναλλαγή σκοτεινής λειτουργίας{% elif currentLang == 'en' %}Toggle dark mode{% else %}Превключване на тъмен режим{% endif %}">
+          <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" style="enable-background:new 0 0 480 480" xml:space="preserve" aria-hidden="true"><path d="M459.782 347.328c-4.288-5.28-11.488-7.232-17.824-4.96-17.76 6.368-37.024 9.632-57.312 9.632-97.056 0-176-78.976-176-176 0-58.4 28.832-112.768 77.12-145.472 5.472-3.712 8.096-10.4 6.624-16.832S285.638 2.4 279.078 1.44C271.59.352 264.134 0 256.646 0c-132.352 0-240 107.648-240 240s107.648 240 240 240c84 0 160.416-42.688 204.352-114.176 3.552-5.792 3.04-13.184-1.216-18.496z"/></svg>
+          <img class="sun" aria-hidden="true" src="/assets/svgs/sun.svg" decoding="async" alt="" width="15" height="15">
+        </button>
+        <button class="hamburger-menu" aria-expanded="false" aria-controls="navbar-menu">
+          <span class="visually-hidden">{% if currentLang == 'el' %}Μενού{% elif currentLang == 'en' %}Menu{% else %}Меню{% endif %}</span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
+  </div>
 </div>
-
-<script>
-    // Селектори за бутоните и елементите, които искате да скриете/покажете
-    var languageToggle = document.getElementById('language-toggle');
-    var googleTranslateElement = document.getElementById('google_translate_element');
-
-    // Прикрепване на слушател за клик събитие към бутона за превключване на езика
-    languageToggle.addEventListener('click', function() {
-        // Скриване на бутона за превключване на езика
-        languageToggle.style.display = 'none';
-        // Показване на Google Translate елемента
-        googleTranslateElement.style.display = 'block';
-    });
-
-    const megaMenuStartedOnMobile = window.innerWidth <= 1023;
-
-    document.querySelectorAll('.mega-menu').forEach(function (megaMenu) {
-        const megaMenuContent = megaMenu.querySelector('.mega-menu-content');
-        const megaMenuLink = megaMenu.querySelector('a');
-        let hideTimeout;
-
-        if (!megaMenuContent || !megaMenuLink) {
-            return;
-        }
-
-        if (!megaMenuStartedOnMobile) {
-            megaMenu.addEventListener('mouseenter', function () {
-                clearTimeout(hideTimeout);
-                megaMenuContent.style.display = 'block';
-            });
-
-            megaMenu.addEventListener('mouseleave', function () {
-                hideTimeout = setTimeout(function () {
-                    megaMenuContent.style.display = 'none';
-                }, 200);
-            });
-
-            megaMenuContent.addEventListener('mouseenter', function () {
-                clearTimeout(hideTimeout);
-            });
-
-            megaMenuContent.addEventListener('mouseleave', function () {
-                hideTimeout = setTimeout(function () {
-                    megaMenuContent.style.display = 'none';
-                }, 200);
-            });
-        } else {
-            megaMenuLink.addEventListener('click', function (e) {
-                e.preventDefault();
-                megaMenu.classList.toggle('active');
-                megaMenuContent.style.display = megaMenu.classList.contains('active') ? 'block' : 'none';
-            });
-        }
-    });
-
-    window.addEventListener('resize', function () {
-        const nowMobile = window.innerWidth <= 1023;
-        if (nowMobile !== megaMenuStartedOnMobile) {
-            location.reload();
-        }
-    });
-</script>

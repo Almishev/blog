@@ -10,6 +10,7 @@
     --bodyTextColor: #4E4B66;
     --bodyTextColorWhite: #FAFBFC;
     --headerColor: #1a1a1a;
+    --pageHeadingFontSize: clamp(2rem, 3.2vw, 3rem);
     /* 13px - 16px */
     --topperFontSize: clamp(0.8125rem, 1.6vw, 1rem);
     /* 31px - 49px */
@@ -573,7 +574,7 @@
   }
   #int-hero h1 {
     color: #fff;
-    font-size: 2.13333333rem;
+    font-size: var(--pageHeadingFontSize);
     text-align: center;
     margin: 0 auto;
     position: relative;
@@ -598,7 +599,7 @@
     font-size: 100%;
   }
   #int-hero h1 {
-    font-size: 4rem;
+    max-width: 45rem;
   }
 }
 /* Small Desktop */

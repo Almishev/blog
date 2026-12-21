@@ -1,0 +1,74 @@
+---
+pagination:
+  data: i18n.pages
+  size: 1
+  alias: localized
+layout: base.html
+eleventyComputed:
+  permalink: "{{ localized.permalink }}"
+  lang: "{{ localized.lang }}"
+  translationKey: "{{ localized.key }}"
+  description: "{{ localized.description }}"
+  metaTitle: "{{ localized.title }}"
+  tagTitle: "{{ localized.title }}"
+  preloadImg: /images/landing-1920w.webp
+  preloadCSS: /css/i18n.css
+---
+<section class="i18n-hero">
+  <div class="i18n-content">
+    <p class="i18n-kicker">{{ localized.kicker }}</p>
+    <h1>{{ localized.heading }}</h1>
+    <p class="i18n-intro">{{ localized.intro }}</p>
+    <a class="button-solid" href="{{ i18n.routes.contact[lang] }}">{{ localized.cta }}</a>
+  </div>
+</section>
+
+{% if localized.profileImage %}
+<section class="i18n-profile i18n-content" aria-labelledby="i18n-profile-heading">
+  <img src="{{ localized.profileImage }}" alt="{{ localized.profileImageAlt }}" width="153" height="204" loading="lazy" decoding="async">
+  <div>
+    <h2 id="i18n-profile-heading">{{ localized.profileHeading }}</h2>
+    <p>{{ localized.profileText }}</p>
+  </div>
+</section>
+{% endif %}
+
+<div class="i18n-content i18n-sections">
+  {% for section in localized.sections %}
+  <section class="i18n-section">
+    <h2>{{ section.heading }}</h2>
+    {% for paragraph in section.paragraphs %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+    {% if section.form %}
+    <form class="i18n-contact-form" name="Contact Form {{ lang }}" action="https://formspree.io/f/mnqebpza" method="post">
+      <label for="contact-name-{{ lang }}">{{ i18n.ui[lang].name }}</label>
+      <input required type="text" id="contact-name-{{ lang }}" name="name" autocomplete="name">
+      <label for="contact-email-{{ lang }}">{{ i18n.ui[lang].email }}</label>
+      <input required type="email" id="contact-email-{{ lang }}" name="email" autocomplete="email">
+      <label for="contact-phone-{{ lang }}">{{ i18n.ui[lang].phone }}</label>
+      <input type="tel" id="contact-phone-{{ lang }}" name="phone" autocomplete="tel">
+      <label for="contact-message-{{ lang }}">{{ i18n.ui[lang].message }}</label>
+      <textarea required id="contact-message-{{ lang }}" name="Message" rows="5"></textarea>
+      <button class="button-solid" type="submit">{{ i18n.ui[lang].send }}</button>
+    </form>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  {% if localized.related %}
+  <nav class="i18n-related" aria-label="{% if lang == 'el' %}Σχετικές σελίδες{% else %}Related pages{% endif %}">
+    <h2>{% if lang == 'el' %}Σχετικές σελίδες{% else %}Explore more{% endif %}</h2>
+    <ul>
+      {% for relatedKey in localized.related %}
+      <li><a href="{{ i18n.routes[relatedKey][lang] }}">{{ i18n.labels[lang][relatedKey] }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+
+<section class="i18n-contact-cta">
+  <h2>{{ i18n.ui[lang].contactPrompt }}</h2>
+  <a class="button-solid" href="{{ i18n.routes.contact[lang] }}">{{ i18n.ui[lang].contact }}</a>
+</section>

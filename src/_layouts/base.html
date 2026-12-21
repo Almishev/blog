@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="{{ lang or 'bg' }}">
 <head>
+    {% set currentLang = lang or 'bg' %}
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!--Swap our for actual link-->
     <link rel="canonical" href="https://{{ client.domain }}{{ page.url }}">
+    {% if translationKey and i18n.routes[translationKey] %}
+      {% for language in i18n.languages %}
+    <link rel="alternate" hreflang="{{ language.code }}" href="https://{{ client.domain }}{{ i18n.routes[translationKey][language.code] }}">
+      {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="https://{{ client.domain }}{{ i18n.routes[translationKey].bg }}">
+    {% endif %}
 
     <meta name="description" content="{{ description }}">
+    <meta property="og:locale" content="{{ i18n.localeByCode[currentLang] }}">
 
     <!--Social Media Display-->
     {% set ogImage = "https://" + client.domain + (image if image else "/assets/images/pirin-pixel-yellow.png") %}
     <meta property="og:title" content="{{ metaTitle }}"/>
     <meta property="og:description" content="{{ description }}"/>
     <meta property="og:type" content="{{ 'article' if blogTitle else 'website' }}"/>
-    <meta property="og:locale" content="bg_BG"/>
     <meta property="og:url" content="https://{{ client.domain }}{{ page.url }}"/>
     <meta property="og:image" content="{{ ogImage }}"/>
     <meta property="og:image:secure_url" content="{{ ogImage }}"/>
@@ -45,10 +51,10 @@
     <!--Put analytics tag here at the bottom to prevent it from render blocking-->
 
     <title>
-        {% if page.url == '/' %}
+        {% if page.url == '/' or page.url == '/el/' or page.url == '/en/' %}
             {{ metaTitle }}
         {% else %}
-            {{ metaTitle }} | {{ client.name }}
+            {{ metaTitle }} | {{ 'PirinPixel' if currentLang != 'bg' else client.name }}
         {% endif %}
     </title>
 
@@ -130,42 +136,6 @@
 
   gtag('config', 'G-LYMBY99TZ1');
 </script>
-    <!-- Google Translate Script -->
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-    <script>
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'bg',
-                includedLanguages: 'bg,en',
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-            }, 'google_translate_element');
-        }
-
-        document.addEventListener('DOMContentLoaded', function () {
-            const languageToggle = document.getElementById('language-toggle');
-            const currentFlag = languageToggle.querySelector('img');
-
-            languageToggle.addEventListener('click', function() {
-                const currentLang = currentFlag.alt;
-                let newLang;
-
-                if (currentLang === 'BG') {
-                    newLang = 'en';
-                } else {
-                    newLang = 'bg';
-                }
-
-                // Update the flag image
-                currentFlag.src = newLang === 'bg' ? '/assets/images/bg-flag.png' : '/assets/images/en-flag.png';
-                currentFlag.alt = newLang.toUpperCase();
-
-                // Call googleTranslateElementInit() with the new language
-                googleTranslateElementInit(newLang);
-            });
-        });
-    </script>
-
-
     <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -191,7 +161,7 @@ src="https://www.facebook.com/tr?id=2620442179920605&ev=PageView&noscript=1"
 </head>
 <body>
 <!--Screen reader skip main nav-->
-<a class="skip" aria-label="skip to main content" href="#main">Click To Skip To Main Content</a>
+<a class="skip" href="#main">{{ i18n.ui[currentLang].skip }}</a>
 
 {% include "header.html" %}
 <main id="main">{{ content | safe }}</main>
@@ -223,40 +193,6 @@ animations with the navbar
 </script>
 
 
-<!-- Google Translate Script -->
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-<script>
-    function googleTranslateElementInit() {
-        new google.translate.TranslateElement({
-            pageLanguage: 'bg',
-            includedLanguages: 'bg,en',
-            layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-        }, 'google_translate_element');
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        const languageToggle = document.getElementById('language-toggle');
-        const currentFlag = languageToggle.querySelector('img');
-
-        languageToggle.addEventListener('click', function() {
-            const currentLang = currentFlag.alt;
-            let newLang;
-
-            if (currentLang === 'BG') {
-                newLang = 'en';
-            } else {
-                newLang = 'bg';
-            }
-
-            // Update the flag image
-            currentFlag.src = newLang === 'bg' ? '/assets/images/bg-flag.png' : '/assets/images/en-flag.png';
-            currentFlag.alt = newLang.toUpperCase();
-
-            // Call googleTranslateElementInit() with the new language
-            googleTranslateElementInit(newLang);
-        });
-    });
-</script>
 <!--Start of Tawk.to Script
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();

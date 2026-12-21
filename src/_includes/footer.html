@@ -1,143 +1,118 @@
-<!-- ============================================ -->
-<!--                   Footer                     -->
-<!-- ============================================ -->
-
+{% set currentLang = lang or 'bg' %}
 <style>
-
-   ul {
-     list-style-type: none; 
-     padding: 0; 
-      }
-   #footer ul a {
-      text-decoration: none !important;
-      color: whitesmoke;
-       }
+  #footer ul {
+    list-style: none;
+    padding: 0;
+  }
+  #footer ul a {
+    text-decoration: none !important;
+    color: whitesmoke;
+  }
 </style>
 
 <footer id="footer">
-    <div class="container">
-        <div class="left-section">
-            <a class="logo" href="/"><img loading="lazy" decoding="async" src="/assets/images/pirin-pixel-yellow.png" alt="PirinPixel – изработка на уебсайт" width="264" height="78"></a>
-            <p>
-                Ние сме дигитална агенция, специализирана в изработка на уебсайтове и дигитален маркетинг. Свържете се с нас, за да изведем вашия бизнес на ново ниво.
-            </p>
-            <ul>
-               
-                <li>
-                    <a href="{{ client.address.mapLink }}">{{ client.address.city }} {{ client.address.postcode }}</a>
-                </li>
-                <li>
-                    <a href="tel:{{ client.telephone }}">Тел: {{ client.phoneFormatted }}</a>
-                </li>
-                <li>
-                    <a href="mailto:{{ client.email }}">{{ client.email }}</a>
-                </li>
-            </ul>
-        </div>
-        <div class="right-section">
-            <div class="lists">
-                <ul>
-                    <li>
-                        <h2>Информация</h2>
-                    </li>
-                    <li>
-                        <a href="/">Начало</a>
-                    </li>
-                    <li>
-                        <a href="/about">За нас</a>
-                    </li>
-                    <li>
-                        <a href="/projects">Проекти</a>
-                    </li>
-                    <li>
-                        <a href="/reviews">Услуги</a>
-                    </li>
-                    <li>
-                        <a href="/blog">Блог</a>
-                    </li>
-                    <li>
-                        <a href="/contact">Контакти</a>
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        <h2>Услуги</h2>
-                    </li>
-                    <li>
-                        <a href="/blog/izrabotka-na-uebsajt-za-hotel" title="Изработка на уеб сайт за хотели | Дигитална агенция Pirin Pixel">
-                          <span>Уебсайтове за Хотели</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/blog/izrabotka-na-onlajn-magazin/" title="Изработка на онлайн магазин | Дигитална агенция Pirin Pixel">
-                         <span>Онлайн Магазини</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/blog/razrabotvane-na-mobilni-prilojeniq/" title="Мобилни приложения за Android и iOS | Дигитална агенция PirinPixel">
-                            <span>Мобилни Приложения</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/blog/izgrazhdane-uebsajt/" title="Изработка на фирмен сайт | Дигитална агенция Pirin Pixel">
-                        <span>Фирмени Сайтове</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/blog/google-reklama/" title="Гугъл реклама | Дигитална агенция Pirin Pixel">
-                          <span>Google Ads</span>
-                        </a>
-                      </li>
-                    <li>
-                        <a href="/blog/reklama-socialni-mrezhi/" title="Инстаграм реклама | Дигитална агенция Pirin Pixel">
-                         <span>Инстаграм Реклама</span>
-                       </a>
-                    </li>
-                    <li>
-                        <a href="/blog/reklama-socialni-mrezhi/" title="Фейсбук реклама | Дигитална агенция Pirin Pixel">
-                         <span>Фейсбук Реклама</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/cena-za-reklami/" title="Цена за Google, Facebook и Instagram реклами">
-                         <span>Цена за реклами</span>
-                        </a>
-                    </li>
-                </ul>
-                <ul>
-                    <li>
-                        <h2>Софтуер</h2>
-                    </li>
-                    <li>
-                        <a href="/software/" title="Софтуер за хотел, ресторант и магазин">Всички продукти</a>
-                    </li>
-                    <li>
-                        <a href="/pirinpixel-hotel/" title="Софтуер за хотел">Софтуер за хотел</a>
-                    </li>
-                    <li>
-                        <a href="/restaurant-pos/" title="Софтуер за ресторант">Софтуер за ресторант</a>
-                    </li>
-                    <li>
-                        <a href="/kiosk/" title="Киоск за ресторант">Киоск</a>
-                    </li>
-                    <li>
-                        <a href="/skanirane-na-menu/" title="Сканиране на меню">Сканиране на меню</a>
-                    </li>
-                    <li>
-                        <a href="/shop-pos/" title="Софтуер за магазин">Софтуер за магазин</a>
-                    </li>
-                    <li>
-                        <a href="/biznes-softuer/" title="Бизнес софтуер">Бизнес софтуер</a>
-                    </li>
-                </ul>
-                
-            </div>
-        </div>
+  <div class="container">
+    {% if currentLang == 'bg' %}
+    <div class="left-section">
+      <a class="logo" href="/"><img loading="lazy" decoding="async" src="/assets/images/pirin-pixel-yellow.png" alt="PirinPixel – изработка на уебсайт" width="264" height="78"></a>
+      <p>Ние сме дигитална агенция, специализирана в изработка на уебсайтове и дигитален маркетинг. Свържете се с нас, за да изведем вашия бизнес на ново ниво.</p>
+      <ul>
+        <li><a href="{{ client.address.mapLink }}">{{ client.address.city }} {{ client.address.postcode }}</a></li>
+        <li><a href="tel:{{ client.telephone }}">Тел: {{ client.phoneFormatted }}</a></li>
+        <li><a href="mailto:{{ client.email }}">{{ client.email }}</a></li>
+      </ul>
     </div>
-
-    <div class="credit">
-        <span>Дизайн и разработка от</span>
-        <a href="https://www.pirinpixel.com" rel="noopener">Pirin Pixel Digital Solutions</a>
-        <span class="copyright"> Copyright - <script>document.write(new Date().getFullYear())</script> 
+    <div class="right-section">
+      <div class="lists">
+        <ul>
+          <li><h2>Информация</h2></li>
+          <li><a href="/">Начало</a></li>
+          <li><a href="/about">За нас</a></li>
+          <li><a href="/projects">Проекти</a></li>
+          <li><a href="/reviews">Услуги</a></li>
+          <li><a href="/blog">Блог</a></li>
+          <li><a href="/contact">Контакти</a></li>
+        </ul>
+        <ul>
+          <li><h2>Услуги</h2></li>
+          <li><a href="/blog/izrabotka-na-uebsajt-za-hotel" title="Изработка на уеб сайт за хотели | Дигитална агенция Pirin Pixel"><span>Уебсайтове за Хотели</span></a></li>
+          <li><a href="/blog/izrabotka-na-onlajn-magazin/" title="Изработка на онлайн магазин | Дигитална агенция Pirin Pixel"><span>Онлайн Магазини</span></a></li>
+          <li><a href="/blog/razrabotvane-na-mobilni-prilojeniq/" title="Мобилни приложения за Android и iOS | Дигитална агенция PirinPixel"><span>Мобилни Приложения</span></a></li>
+          <li><a href="/blog/izgrazhdane-uebsajt/" title="Изработка на фирмен сайт | Дигитална агенция Pirin Pixel"><span>Фирмени Сайтове</span></a></li>
+          <li><a href="/blog/google-reklama/" title="Гугъл реклама | Дигитална агенция Pirin Pixel"><span>Google Ads</span></a></li>
+          <li><a href="/blog/reklama-socialni-mrezhi/" title="Инстаграм реклама | Дигитална агенция Pirin Pixel"><span>Инстаграм Реклама</span></a></li>
+          <li><a href="/blog/reklama-socialni-mrezhi/" title="Фейсбук реклама | Дигитална агенция Pirin Pixel"><span>Фейсбук Реклама</span></a></li>
+          <li><a href="/cena-za-reklami/" title="Цена за Google, Facebook и Instagram реклами"><span>Цена за реклами</span></a></li>
+        </ul>
+        <ul>
+          <li><h2>Софтуер</h2></li>
+          <li><a href="/software/" title="Софтуер за хотел, ресторант и магазин">Всички продукти</a></li>
+          <li><a href="/pirinpixel-hotel/" title="Софтуер за хотел">Софтуер за хотел</a></li>
+          <li><a href="/restaurant-pos/" title="Софтуер за ресторант">Софтуер за ресторант</a></li>
+          <li><a href="/kiosk/" title="Киоск за ресторант">Киоск</a></li>
+          <li><a href="/skanirane-na-menu/" title="Сканиране на меню">Сканиране на меню</a></li>
+          <li><a href="/shop-pos/" title="Софтуер за магазин">Софтуер за магазин</a></li>
+          <li><a href="/biznes-softuer/" title="Бизнес софтуер">Бизнес софтуер</a></li>
+        </ul>
+      </div>
     </div>
+    {% else %}
+    <div class="left-section">
+      <a class="logo" href="{{ i18n.routes.home[currentLang] }}">
+        <img loading="lazy" decoding="async" src="/assets/images/pirin-pixel-yellow.png" alt="PirinPixel" width="264" height="78">
+      </a>
+      <p>
+        {% if currentLang == 'el' %}
+          Ψηφιακό γραφείο για ιστοσελίδες, ψηφιακό μάρκετινγκ και λογισμικό επιχειρήσεων.
+        {% else %}
+          A digital studio for websites, digital marketing and business software.
+        {% endif %}
+      </p>
+      <ul>
+        <li><a href="{{ client.address.mapLink }}">{{ client.address.city }} {{ client.address.postcode }}</a></li>
+        <li><a href="tel:{{ client.telephone }}">{{ i18n.ui[currentLang].phone }}: {{ client.phoneFormatted }}</a></li>
+        <li><a href="mailto:{{ client.email }}">{{ client.email }}</a></li>
+      </ul>
+    </div>
+    <div class="right-section">
+      <div class="lists">
+        <ul>
+          <li><h2>{{ i18n.ui[currentLang].information }}</h2></li>
+          {% for entry in i18n.navigation[currentLang] %}
+          {% if entry.key != 'blog' %}
+          <li><a href="{{ i18n.routes[entry.key][currentLang] }}">{{ entry.label }}</a></li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+        <ul>
+          <li><h2>{{ i18n.ui[currentLang].services }}</h2></li>
+          <li><a href="{{ i18n.routes.hotels[currentLang] }}">{{ i18n.labels[currentLang].hotels }}</a></li>
+          <li><a href="{{ i18n.routes.hotelSoftware[currentLang] }}">{{ i18n.labels[currentLang].hotelSoftware }}</a></li>
+          <li><a href="{{ i18n.routes.restaurantPos[currentLang] }}">{{ i18n.labels[currentLang].restaurantPos }}</a></li>
+          <li><a href="{{ i18n.routes.kiosk[currentLang] }}">{{ i18n.labels[currentLang].kiosk }}</a></li>
+          <li><a href="{{ i18n.routes.menuScan[currentLang] }}">{{ i18n.labels[currentLang].menuScan }}</a></li>
+          <li><a href="{{ i18n.routes.shopPos[currentLang] }}">{{ i18n.labels[currentLang].shopPos }}</a></li>
+          <li><a href="{{ i18n.routes.businessSoftware[currentLang] }}">{{ i18n.labels[currentLang].businessSoftware }}</a></li>
+        </ul>
+        <ul>
+          <li><h2>{{ i18n.ui[currentLang].contact }}</h2></li>
+          <li><a href="{{ i18n.routes.contact[currentLang] }}">{{ i18n.ui[currentLang].contact }}</a></li>
+          <li><a href="mailto:{{ client.email }}">{{ i18n.ui[currentLang].email }}: {{ client.email }}</a></li>
+          <li><a href="tel:{{ client.telephone }}">{{ i18n.ui[currentLang].phone }}: {{ client.phoneFormatted }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  <div class="credit">
+    {% if currentLang == 'bg' %}
+      <span>Дизайн и разработка от</span>
+    {% elif currentLang == 'el' %}
+      <span>Σχεδιασμός και ανάπτυξη από</span>
+    {% else %}
+      <span>Designed and developed by</span>
+    {% endif %}
+    <a href="https://www.pirinpixel.com" rel="noopener">Pirin Pixel Digital Solutions</a>
+    <span class="copyright"> Copyright - <script>document.write(new Date().getFullYear())</script></span>
+  </div>
 </footer>

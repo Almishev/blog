@@ -124,6 +124,13 @@ module.exports = function (eleventyConfig) {
     return formatted || '';
   });
 
+  eleventyConfig.on('eleventy.after', () => {
+    const obsoleteLanguageScript = path.join('public', 'assets', 'js', 'language.js');
+    if (fs.existsSync(obsoleteLanguageScript)) {
+      fs.unlinkSync(obsoleteLanguageScript);
+    }
+  });
+
   return {
     dir: {
       input: 'src',

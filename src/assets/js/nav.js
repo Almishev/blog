@@ -16,3 +16,20 @@ hamburgerMenu.addEventListener('click', function() {
         navbarMenu.classList.remove("open");
     }
 });
+
+document.querySelectorAll("#navigation #navbar-menu .mega-menu").forEach(function(megaMenu) {
+    megaMenu.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && megaMenu.open) {
+            megaMenu.removeAttribute('open');
+            megaMenu.querySelector('summary').focus();
+        }
+    });
+});
+
+document.addEventListener('click', function(event) {
+    document.querySelectorAll("#navigation #navbar-menu .mega-menu[open]").forEach(function(megaMenu) {
+        if (!megaMenu.contains(event.target)) {
+            megaMenu.removeAttribute('open');
+        }
+    });
+});
