@@ -124,9 +124,9 @@ const pages = [
     "permalink": "/el/",
     "title": "Ιστοσελίδες και λογισμικό για την επιχείρησή σας | PirinPixel",
     "description": "Βελτιώστε την online παρουσία και την καθημερινή λειτουργία σας με ιστοσελίδες και πρακτικό λογισμικό για φιλοξενία, εστίαση, λιανική και υπηρεσίες.",
-    "kicker": "Ψηφιακές λύσεις για τοπικές επιχειρήσεις",
+    "kicker": "Ψηφιακές λύσεις για αναπτυσσόμενες επιχειρήσεις",
     "heading": "Κερδίστε την πρώτη εντύπωση. Απλοποιήστε την καθημερινή εργασία.",
-    "intro": "Η PirinPixel βοηθά ξενοδοχεία, ξενώνες, εστιατόρια, καταστήματα και επαγγελματίες να παρουσιάζουν καθαρά την προσφορά τους και να υποστηρίζουν την ομάδα τους με πρακτικά ψηφιακά εργαλεία. Έδρα μας είναι το Γκότσε Ντέλτσεφ και συνεργαζόμαστε σε όλη τη Βουλγαρία.",
+    "intro": "Η PirinPixel βοηθά ξενοδοχεία, ξενώνες, εστιατόρια, καταστήματα και επαγγελματίες να παρουσιάζουν καθαρά την προσφορά τους και να υποστηρίζουν την ομάδα τους με πρακτικά ψηφιακά εργαλεία. Έδρα μου είναι η Βουλγαρία και συνεργάζομαι εξ αποστάσεως με πελάτες σε όλο τον κόσμο.",
     "cta": "Συζητήστε το έργο σας",
     "sections": [
       {
@@ -164,9 +164,9 @@ const pages = [
     "permalink": "/en/",
     "title": "Websites and business software for your next stage | PirinPixel",
     "description": "Build a clearer online presence and smoother daily workflows with websites and practical software for hospitality, retail and service businesses.",
-    "kicker": "Digital solutions for local businesses",
+    "kicker": "Digital solutions for growing businesses",
     "heading": "Make your first impression count. Make daily work simpler.",
-    "intro": "PirinPixel helps hotels, guest houses, restaurants, shops and service businesses present their offer clearly and support their teams with practical digital tools. Based in Gotse Delchev, working across Bulgaria.",
+    "intro": "PirinPixel helps hotels, guest houses, restaurants, shops and service businesses present their offer clearly and support their teams with practical digital tools. Based in Bulgaria, I work remotely with clients worldwide.",
     "cta": "Discuss your project",
     "sections": [
       {
@@ -211,7 +211,7 @@ const pages = [
     "profileImage": "/assets/images/anton-almishev.webp",
     "profileImageAlt": "Ο Anton Almishev, ιδρυτής της PirinPixel",
     "profileHeading": "Ο άνθρωπος πίσω από την PirinPixel",
-    "profileText": "Σπούδασα βιομηχανική οικονομία με κατεύθυνση στο μάρκετινγκ στο Πανεπιστήμιο Εθνικής και Παγκόσμιας Οικονομίας. Το γραφείο της PirinPixel βρίσκεται στο Γκότσε Ντέλτσεφ και συνεργάζομαι online με επιχειρήσεις σε όλη τη Βουλγαρία. Στον ελεύθερο χρόνο μου απολαμβάνω την πεζοπορία και τον αθλητισμό, ενώ παρακολουθώ τις νέες τεχνολογίες και τις δυνατότητες της τεχνητής νοημοσύνης.",
+    "profileText": "Σπούδασα βιομηχανική οικονομία με κατεύθυνση στο μάρκετινγκ στο Πανεπιστήμιο Εθνικής και Παγκόσμιας Οικονομίας. Αυτό το υπόβαθρο με βοηθά να κατανοώ πώς λειτουργούν οι επιχειρήσεις και πώς οι ψηφιακές λύσεις μπορούν να στηρίξουν τους στόχους τους. Με συναρπάζει ο προγραμματισμός και η δημιουργία ιστοσελίδων και διαδικτυακών εφαρμογών. Ασχολούμαι επίσης με καμπάνιες Google Ads και Facebook Ads, από τη ρύθμιση έως την ανάλυση των αποτελεσμάτων. Έδρα μου είναι η Βουλγαρία και συνεργάζομαι εξ αποστάσεως με πελάτες σε όλο τον κόσμο.",
     "sections": [
       {
         "heading": "Εμπειρία σε ψηφιακά έργα και τεχνική υποστήριξη",
@@ -247,7 +247,7 @@ const pages = [
     "profileImage": "/assets/images/anton-almishev.webp",
     "profileImageAlt": "Anton Almishev, founder of PirinPixel",
     "profileHeading": "The person behind PirinPixel",
-    "profileText": "I studied Industrial Economics with a focus on marketing at the University of National and World Economy. PirinPixel is based in Gotse Delchev, and I work online with businesses across Bulgaria. Outside work, I enjoy hiking and sports, and I keep up with new technologies and the possibilities of AI.",
+    "profileText": "I studied Industrial Economics with a focus on marketing at the University of National and World Economy. This background helps me understand how businesses operate and how digital solutions can support their goals. I am passionate about programming and building websites and web applications, as well as running Google Ads and Facebook Ads campaigns and analyzing their results. Based in Bulgaria, I work remotely with clients worldwide.",
     "sections": [
       {
         "heading": "Experience across digital projects and IT support",
@@ -289,7 +289,7 @@ const pages = [
         ]
       },
       {
-        "heading": "Ιστοσελίδες και ηλεκτρονικά καταστήματα για τοπικές επιχειρήσεις",
+        "heading": "Ιστοσελίδες και ηλεκτρονικά καταστήματα για επιχειρήσεις",
         "paragraphs": [
           "Στα έργα περιλαμβάνονται εστιατόρια, καφέ, ανθοπωλεία, επαγγελματικές υπηρεσίες και ηλεκτρονικά καταστήματα. Ένα e-shop μπορεί να οργανώνει κατάλογο προϊόντων, παραγγελίες πελατών και πίνακα διαχείρισης για τον ιδιοκτήτη.",
           "Συμφωνούμε τη δομή πριν από την κατασκευή, ώστε η ιστοσελίδα να παρουσιάζει την πραγματική προσφορά και να βοηθά τους πελάτες να προχωρήσουν στο επόμενο βήμα."
@@ -321,7 +321,7 @@ const pages = [
         ]
       },
       {
-        "heading": "Websites and online shops for local businesses",
+        "heading": "Websites and online shops for businesses",
         "paragraphs": [
           "The portfolio includes work for restaurants, cafés, florists, service businesses and online shops. An e-commerce site can organise a product catalogue, customer orders and an administration area for the owner.",
           "We agree the structure before building so the finished site reflects the actual offer and helps customers take the next step."
@@ -408,7 +408,7 @@ const pages = [
     "description": "Πείτε στην PirinPixel τι θέλετε να βελτιώσετε με ιστοσελίδα, ψηφιακή καμπάνια ή επιχειρησιακό λογισμικό και λάβετε συγκεκριμένη απάντηση για το επόμενο βήμα.",
     "kicker": "Επικοινωνία",
     "heading": "Πείτε μας τι θέλετε να βελτιώσετε",
-    "intro": "Περιγράψτε την επιχείρησή σας, τι σας δυσκολεύει σήμερα και τι θέλετε να μπορούν να κάνουν οι πελάτες ή η ομάδα σας. Συνεργαζόμαστε με επιχειρήσεις σε όλη τη Βουλγαρία, με έδρα το Γκότσε Ντέλτσεφ.",
+    "intro": "Περιγράψτε την επιχείρησή σας, τι σας δυσκολεύει σήμερα και τι θέλετε να μπορούν να κάνουν οι πελάτες ή η ομάδα σας. Έχω έδρα στη Βουλγαρία και συνεργάζομαι εξ αποστάσεως με πελάτες σε όλο τον κόσμο.",
     "cta": "Στείλτε τα στοιχεία του έργου",
     "sections": [
       {
@@ -419,9 +419,9 @@ const pages = [
         "form": true
       },
       {
-        "heading": "Έδρα στο Γκότσε Ντέλτσεφ, συνεργασία σε όλη τη Βουλγαρία",
+        "heading": "Εξ αποστάσεως έργα σε όλο τον κόσμο",
         "paragraphs": [
-          "Τα έργα για επιχειρήσεις σε όλη τη χώρα υλοποιούνται online, με τηλεδιασκέψεις και συναντήσεις από κοντά όταν είναι πρακτικό. Συνήθως απαντάμε μέσα σε μία εργάσιμη ημέρα."
+          "Τα έργα υλοποιούνται online για πελάτες σε όλο τον κόσμο. Συνήθως απαντώ μέσα σε μία εργάσιμη ημέρα."
         ]
       }
     ],
@@ -438,7 +438,7 @@ const pages = [
     "description": "Tell PirinPixel what you want to improve with a website, digital campaign or business software and get a focused response about the next step.",
     "kicker": "Contact",
     "heading": "Tell us what you want to improve",
-    "intro": "Share what your business does, what is getting in the way today and what you want customers or staff to be able to do. We work with businesses throughout Bulgaria from Gotse Delchev.",
+    "intro": "Share what your business does, what is getting in the way today and what you want customers or staff to be able to do. I work remotely with clients worldwide from Bulgaria.",
     "cta": "Send your project details",
     "sections": [
       {
@@ -449,9 +449,9 @@ const pages = [
         "form": true
       },
       {
-        "heading": "Based in Gotse Delchev, working across Bulgaria",
+        "heading": "Remote projects worldwide",
         "paragraphs": [
-          "Projects are handled online for businesses throughout the country, with remote discussions and in-person meetings when practical. We usually reply within one business day."
+          "Projects are handled online for clients around the world. I usually reply within one business day."
         ]
       }
     ],
