@@ -20,6 +20,7 @@
     margin: auto;
     margin-bottom: 6.25rem;
     border-radius: 0.3125rem;
+    border-top: 0.35rem solid #ffba19;
     position: relative;
     background: #fff;
     display: flex;
@@ -38,6 +39,9 @@
     position: absolute;
     left: 1.875rem;
     top: -3.1875rem;
+  }
+  #reviews .review .profile-service {
+    filter: brightness(0) saturate(100%);
   }
   #reviews .review p {
     line-height: 1.33333333;
@@ -98,6 +102,9 @@
 @media only screen and (min-width: 0em) {
   body.dark-mode #reviews .review {
     background: var(--medium);
+  }
+  body.dark-mode #reviews .review .profile-service {
+    filter: none;
   }
   body.dark-mode #reviews .review .name {
     color: #fff;

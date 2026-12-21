@@ -59,14 +59,32 @@ eleventyComputed:
   {% if localized.related %}
   <nav class="i18n-related" aria-label="{% if lang == 'el' %}Σχετικές σελίδες{% else %}Related pages{% endif %}">
     <h2>{% if lang == 'el' %}Σχετικές σελίδες{% else %}Explore more{% endif %}</h2>
-    <ul>
+    <ul class="i18n-card-grid">
       {% for relatedKey in localized.related %}
-      <li><a href="{{ i18n.routes[relatedKey][lang] }}">{{ i18n.labels[lang][relatedKey] }}</a></li>
+      <li>
+        <a class="i18n-card" href="{{ i18n.routes[relatedKey][lang] }}">
+          <h3>{{ i18n.labels[lang][relatedKey] }}</h3>
+          <p>{{ i18n.relatedDescriptions[lang][relatedKey] }}</p>
+        </a>
+      </li>
       {% endfor %}
     </ul>
   </nav>
   {% endif %}
 </div>
+
+{% if localized.key == 'reviews' %}
+<section class="i18n-service-cards i18n-content" aria-label="{% if lang == 'el' %}Υπηρεσίες PirinPixel{% else %}PirinPixel services{% endif %}">
+  <div class="i18n-card-grid i18n-service-grid">
+    {% for card in i18n.serviceCards[lang] %}
+    <a class="i18n-card i18n-service-card" href="{{ i18n.routes[card.key][lang] }}">
+      <h2>{{ card.title }}</h2>
+      <p>{{ card.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 <section class="i18n-contact-cta">
   <h2>{{ i18n.ui[lang].contactPrompt }}</h2>

@@ -16,7 +16,7 @@ function check(condition, message) {
 }
 
 const expectedBgRoutes = [
-  '/', '/about/', '/projects/', '/reviews/', '/contact/', '/hotels/',
+  '/', '/about/', '/projects/', '/uslugi/', '/contact/', '/hotels/',
   '/software/', '/pirinpixel-hotel/', '/restaurant-pos/', '/kiosk/',
   '/skanirane-na-menu/', '/shop-pos/', '/biznes-softuer/', '/za-biznesa/',
   '/hotel-marketing-plan/', '/hotel-website-workbook/', '/hotel-social-media-pack/',

@@ -103,11 +103,66 @@
 }
 
 .i18n-related ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
   padding: 0;
   list-style: none;
+}
+
+.i18n-card-grid {
+  margin-top: 1.25rem;
+}
+
+.i18n-service-cards {
+  padding: 1rem 0 4rem;
+}
+
+.i18n-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.i18n-service-card h2 {
+  margin: 0 0 .75rem;
+  font-size: 1.25rem;
+}
+
+.i18n-card-grid li {
+  min-width: 0;
+}
+
+.i18n-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 10rem;
+  padding: 1.5rem;
+  border-radius: .5rem;
+  border-top: .35rem solid #ffba19;
+  background: #fff;
+  box-shadow: 0 .5rem 1.5rem rgba(20, 25, 30, .08);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.i18n-card:hover,
+.i18n-card:focus-visible {
+  transform: translateY(-.2rem);
+  box-shadow: 0 .9rem 2rem rgba(20, 25, 30, .14);
+}
+
+.i18n-card h3 {
+  margin: 0 0 .75rem;
+  font-size: 1.25rem;
+}
+
+.i18n-card p {
+  margin: 0;
+  line-height: 1.55;
 }
 
 .i18n-contact-cta {
@@ -132,6 +187,26 @@
 
   body.dark-mode .i18n-contact-cta {
     background: #242424;
+  }
+
+  body.dark-mode .i18n-card {
+    background: #2C394B;
+    color: #fff;
+  }
+
+  body.dark-mode .i18n-card h3,
+  body.dark-mode .i18n-card p {
+    color: #fff;
+  }
+}
+
+@media (max-width: 48rem) {
+  .i18n-related ul {
+    grid-template-columns: 1fr;
+  }
+
+  .i18n-service-grid {
+    grid-template-columns: 1fr;
   }
 }
 
