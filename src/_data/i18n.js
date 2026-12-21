@@ -3,6 +3,9 @@ const routes = {
   about: { bg: '/about/', el: '/el/about/', en: '/en/about/' },
   projects: { bg: '/projects/', el: '/el/projects/', en: '/en/projects/' },
   reviews: { bg: '/uslugi/', el: '/el/ypiresies/', en: '/en/services/' },
+  facebookAds: { bg: '/facebook-reklama/', el: '/el/diafimiseis-facebook/', en: '/en/facebook-advertising/' },
+  googleAds: { bg: '/google-reklama/', el: '/el/diafimiseis-google/', en: '/en/google-advertising/' },
+  appSupport: { bg: '/poddrizhka-na-prilozheniya/', el: '/el/synthirisi-epharmogon/', en: '/en/application-support/' },
   blog: { bg: '/blog/', el: '/el/', en: '/en/' },
   contact: { bg: '/contact/', el: '/el/contact/', en: '/en/contact/' },
   hotels: { bg: '/hotels/', el: '/el/hotels/', en: '/en/hotels/' },
@@ -70,6 +73,7 @@ const labels = {
     hotelMarketingPlan: 'Маркетинг план', hotelWebsiteWorkbook: 'Работна тетрадка', hotelSocialMediaPack: 'Социални мрежи',
     restaurantPos: 'Софтуер за ресторант', kiosk: 'Киоск за ресторант', menuScan: 'Дигитално меню',
     shopPos: 'Софтуер за магазин', businessSoftware: 'Бизнес софтуер', business: 'За бизнеса',
+    facebookAds: 'Реклама във Facebook', googleAds: 'Реклама в Google', appSupport: 'Поддръжка на приложения',
   },
   el: {
     home: 'Αρχική', about: 'Σχετικά με εμάς', projects: 'Έργα', reviews: 'Υπηρεσίες', contact: 'Επικοινωνία',
@@ -77,6 +81,7 @@ const labels = {
     hotelMarketingPlan: 'Σχέδιο μάρκετινγκ', hotelWebsiteWorkbook: 'Οδηγός ιστοσελίδας', hotelSocialMediaPack: 'Περιεχόμενο κοινωνικών δικτύων',
     restaurantPos: 'Λογισμικό εστιατορίου', kiosk: 'Kiosk εστιατορίου', menuScan: 'Ψηφιακό μενού',
     shopPos: 'Λογισμικό καταστήματος', businessSoftware: 'Επιχειρησιακό λογισμικό', business: 'Για επιχειρήσεις',
+    facebookAds: 'Διαφήμιση στο Facebook', googleAds: 'Διαφήμιση στην Google', appSupport: 'Υποστήριξη εφαρμογών',
   },
   en: {
     home: 'Home', about: 'About', projects: 'Projects', reviews: 'Services', contact: 'Contact',
@@ -84,10 +89,33 @@ const labels = {
     hotelMarketingPlan: 'Marketing plan', hotelWebsiteWorkbook: 'Website workbook', hotelSocialMediaPack: 'Social media pack',
     restaurantPos: 'Restaurant software', kiosk: 'Restaurant kiosk', menuScan: 'Digital menu',
     shopPos: 'Shop software', businessSoftware: 'Business software', business: 'For businesses',
+    facebookAds: 'Facebook advertising', googleAds: 'Google advertising', appSupport: 'Application support',
   },
 };
 
 const relatedDescriptions = {
+  bg: {
+    home: 'Разгледайте сайтове, дигитална реклама и практични решения за вашия бизнес.',
+    about: 'Научете за опита, образованието и начина на работа зад PirinPixel.',
+    projects: 'Вижте избрани проекти за хотели, ресторанти, магазини и услуги.',
+    reviews: 'Разгледайте уебсайтове, реклама, SEO и софтуерни решения за вашия бизнес.',
+    contact: 'Изпратете кратко запитване и обсъдете нуждите и следващата стъпка.',
+    hotels: 'Вижте сайтове, маркетинг и системи за хотели и къщи за гости.',
+    software: 'Намерете решение за хотел, ресторант, магазин, киоск или специален процес.',
+    hotelSoftware: 'Резервации, рецепция, стаи, гости и плащания в една система.',
+    hotelMarketingPlan: 'Практичен план за съдържание, реклама и следващи маркетингови действия.',
+    hotelWebsiteWorkbook: 'Структура и съдържание за ясна и полезна уебстраница на хотел.',
+    hotelSocialMediaPack: 'Идеи и шаблони за редовни публикации във Facebook и Instagram.',
+    restaurantPos: 'Поръчки от таблет, кухня, бар, склад и касова работа.',
+    kiosk: 'Самообслужване от меню, поръчка към кухнята и удобна такса.',
+    menuScan: 'QR меню с лесно обновяване на категории, продукти, цена и видимост.',
+    shopPos: 'Продажби с баркод, склад, доставки, етикети и карта за лоялност.',
+    businessSoftware: 'Софтуер по поръчка, разработен за реалните стъпки във вашия бизнес.',
+    business: 'Уебсайтове и софтуерни решения за фирми, магазини и услуги.',
+    facebookAds: 'Настройка и оптимизация на рекламни кампании във Facebook и Instagram.',
+    googleAds: 'Реклама пред хора, които вече търсят конкретна услуга или продукт.',
+    appSupport: 'Актуализации, резервни копия, мониторинг, поправки и нови функции.',
+  },
   el: {
     home: 'Επισκεφτείτε την PirinPixel για ιστοσελίδες, ψηφιακό μάρκετινγκ και πρακτικά επιχειρηματικά συστήματα.',
     about: 'Γνωρίστε την εμπειρία, την εκπαίδευση και τον τρόπο συνεργασίας της PirinPixel.',
@@ -106,6 +134,9 @@ const relatedDescriptions = {
     shopPos: 'Πωλήσεις με barcode, αποθέματα, παραδόσεις, ετικέτες και πιστότητα πελατών.',
     businessSoftware: 'Ειδικό λογισμικό σχεδιασμένο γύρω από τη δική σας επιχειρηματική ροή.',
     business: 'Πρακτικές ψηφιακές λύσεις για επιχειρήσεις, καταστήματα και επαγγελματίες.',
+    facebookAds: 'Καμπάνιες στο Facebook και Instagram με στόχο επικοινωνία ή πώληση.',
+    googleAds: 'Στοχευμένες αναζητήσεις και καμπάνιες Google που οδηγούν σε πραγματικές ενέργειες.',
+    appSupport: 'Ενημερώσεις, αντίγραφα ασφαλείας, διορθώσεις και συνεχή εξέλιξη εφαρμογών.',
   },
   en: {
     home: 'Explore PirinPixel websites, digital marketing and practical business systems.',
@@ -125,6 +156,9 @@ const relatedDescriptions = {
     shopPos: 'Barcode sales, stock, deliveries, labels and customer loyalty tools.',
     businessSoftware: 'Custom software shaped around the way your business works.',
     business: 'Digital solutions for service companies, shops and growing businesses.',
+    facebookAds: 'Facebook and Instagram campaigns focused on enquiries or sales.',
+    googleAds: 'Search-led Google campaigns designed around useful customer actions.',
+    appSupport: 'Updates, backups, fixes and ongoing application development.',
   },
 };
 
@@ -135,15 +169,16 @@ const serviceCards = {
     { key: 'software', title: 'Ηλεκτρονικό κατάστημα', description: 'Κατάλογος προϊόντων, καλάθι, παραγγελίες και πίνακας διαχείρισης για τον ιδιοκτήτη.' },
     { key: 'hotels', title: 'Google Maps', description: 'Δημιουργία και επαλήθευση Google Business Profile με σωστά στοιχεία της επιχείρησης.' },
     { key: 'about', title: 'Βελτιστοποίηση αναζήτησης', description: 'Δομή, περιεχόμενο και τεχνικά στοιχεία που βοηθούν την ιστοσελίδα να είναι κατανοητή.' },
-    { key: 'reviews', title: 'Καμπάνιες Google', description: 'Σχεδιασμός και διαχείριση καμπανιών Google για στοχευμένη ανάκτηση επισκεπτών.' },
-    { key: 'reviews', title: 'Διαφημίσεις Meta', description: 'Καμπάνιες Facebook και Instagram με σαφή στόχο, περιεχόμενο και παρακολούθηση αποτελεσμάτων.' },
-    { key: 'reviews', title: 'Προϋπολογισμός διαφημίσεων', description: 'Παρέχεται διαχείριση Google, Facebook και Instagram με κόστος διαχείρισης πάνω στον διαφημιστικό προϋπολογισμό.' },
+    { key: 'googleAds', title: 'Καμπάνιες Google', description: 'Σχεδιασμός και διαχείριση καμπανιών Google για στοχευμένη ανάκτηση επισκεπτών.' },
+    { key: 'facebookAds', title: 'Διαφημίσεις Meta', description: 'Καμπάνιες Facebook και Instagram με σαφή στόχο, περιεχόμενο και παρακολούθηση αποτελεσμάτων.' },
+    { key: 'reviews', title: 'Διαχείριση διαφημίσεων', description: 'Προγραμματίζουμε και παρακολουθούμε καμπάνιες Google, Facebook και Instagram με σαφές στόχο.' },
     { key: 'hotelSoftware', title: 'Λογισμικό ξενοδοχείου', description: 'Κρατήσεις, ρεσεψιόν, καταλύματα, επισκέπτες και πληρωμές σε πρακτικό σύστημα.' },
     { key: 'restaurantPos', title: 'Λογισμικό εστιατορίου', description: 'Παραγγελίες από tablet, κουζίνα, μπαρ, αποθήκη και ταμειακή διαδικασία.' },
     { key: 'kiosk', title: 'Kiosk εστιατορίου', description: 'Οι πελάτες επιλέγουν μεμονωμένα από το μενού και στέλνουν την παραγγελία στο προσωπικό.' },
     { key: 'menuScan', title: 'Σάρωση ψηφιακού μενού', description: 'QR μενού με εύκολη ενημέρωση, κατηγορίες, ονόματα και τιμές προϊόντων.' },
     { key: 'shopPos', title: 'Λογισμικό καταστήματος', description: 'Πωλήσεις με barcode, αποθέματα, παραδόσεις, ετικέτες και εργαλεία σύνδεσης πελατών.' },
     { key: 'businessSoftware', title: 'Επιχειρησιακό λογισμικό', description: 'Ειδικά αναπτυγμένες λύσεις που αποτυπώνουν τη πραγματική λειτουργία της επιχείρησής σας.' },
+    { key: 'appSupport', title: 'Υποστήριξη εφαρμογών', description: 'Ενημερώσεις, αντίγραφα ασφαλείας, διορθώσεις και συνεχή ανάπτυξη της εφαρμογής σας.' },
   ],
   en: [
     { key: 'business', title: 'Business websites', description: 'Website and e-commerce solutions built for clear communication, customer enquiries and sales.' },
@@ -151,19 +186,26 @@ const serviceCards = {
     { key: 'software', title: 'Online shop', description: 'Product catalogues, baskets, order management and a practical administration area.' },
     { key: 'hotels', title: 'Google Maps', description: 'Create and verify a Google Business Profile with accurate information about your business.' },
     { key: 'about', title: 'SEO', description: 'Clear structure, useful content and technical foundations that help customers find your website.' },
-    { key: 'reviews', title: 'Google advertising', description: 'Planned and managed Google campaigns aimed at relevant searches and measured actions.' },
-    { key: 'reviews', title: 'Meta advertising', description: 'Facebook and Instagram campaigns with focused content, targeting and performance reporting.' },
-    { key: 'reviews', title: 'Advertising management', description: 'Google, Facebook and Instagram campaign management based on a clearly agreed advertising budget.' },
+    { key: 'googleAds', title: 'Google advertising', description: 'Planned and managed Google campaigns aimed at relevant searches and measured actions.' },
+    { key: 'facebookAds', title: 'Meta advertising', description: 'Facebook and Instagram campaigns with focused content, targeting and performance reporting.' },
+    { key: 'reviews', title: 'Advertising management', description: 'Plan and monitor Google, Facebook and Instagram campaigns around a clear objective.' },
     { key: 'hotelSoftware', title: 'Hotel software', description: 'Reservations, reception, rooms, guests and payments in a practical venue management system.' },
     { key: 'restaurantPos', title: 'Restaurant software', description: 'Tablet orders, kitchen and bar workflows, stock control and a connected checkout process.' },
     { key: 'kiosk', title: 'Restaurant kiosk', description: 'Self-service menu selection and order submission without keeping guests tied to a counter.' },
     { key: 'menuScan', title: 'QR menu scanning', description: 'A digital menu that staff can update, with categories, names, prices and visibility controls.' },
     { key: 'shopPos', title: 'Retail software', description: 'Barcode sales, stock, deliveries, labels and loyalty tools for an everyday checkout workflow.' },
     { key: 'businessSoftware', title: 'Custom business software', description: 'Purpose-built software shaped around your team, processes and internal business rules.' },
+    { key: 'appSupport', title: 'Application support', description: 'Updates, backups, fixes and ongoing development for websites and business applications.' },
   ],
 };
 
 const megaMenus = {
+  reviews: [
+    { key: 'reviews', routes: routes.reviews, labels: { bg: 'Всички услуги', el: 'Όλες οι υπηρεσίες', en: 'All services' } },
+    { key: 'facebookAds', routes: routes.facebookAds, labels: { bg: 'Реклама във Facebook', el: 'Διαφήμιση στο Facebook', en: 'Facebook advertising' } },
+    { key: 'googleAds', routes: routes.googleAds, labels: { bg: 'Реклама в Google', el: 'Διαφήμιση στην Google', en: 'Google advertising' } },
+    { key: 'appSupport', routes: routes.appSupport, labels: { bg: 'Поддръжка на приложения', el: 'Υποστήριξη εφαρμογών', en: 'Application support' } },
+  ],
   hotels: [
     { key: 'hotels', routes: routes.hotels, labels: { bg: 'Маркетинг за хотели', el: 'Μάρκετινγκ ξενοδοχείων', en: 'Hotel marketing' } },
     { key: 'hotelSoftware', routes: routes.hotelSoftware, labels: { bg: 'Софтуер за хотел', el: 'Λογισμικό ξενοδοχείου', en: 'Hotel software' } },
@@ -184,11 +226,13 @@ const megaMenus = {
 };
 
 const megaMenuActiveKeys = {
+  reviews: ['reviews', 'facebookAds', 'googleAds', 'appSupport'],
   hotels: ['hotels', 'hotelSoftware', 'hotelMarketingPlan', 'hotelWebsiteWorkbook', 'hotelSocialMediaPack'],
   software: ['software', 'hotelSoftware', 'restaurantPos', 'kiosk', 'menuScan', 'shopPos', 'businessSoftware'],
 };
 
 const megaMenuPaths = {
+  reviews: ['/uslugi/', '/facebook-reklama/', '/google-reklama/', '/poddrizhka-na-prilozheniya/', '/el/ypiresies/', '/el/diafimiseis-facebook/', '/el/diafimiseis-google/', '/el/synthirisi-epharmogon/', '/en/services/', '/en/facebook-advertising/', '/en/google-advertising/', '/en/application-support/'],
   hotels: ['/hotels/', '/pirinpixel-hotel/', '/hotel-marketing-plan/', '/el/hotel-marketing-plan/', '/en/hotel-marketing-plan/', '/hotel-website-workbook/', '/el/hotel-website-workbook/', '/en/hotel-website-workbook/', '/hotel-social-media-pack/', '/el/hotel-social-media-pack/', '/en/hotel-social-media-pack/', '/cena-za-reklami/'],
   software: ['/software/', '/pirinpixel-hotel/', '/restaurant-pos/', '/kiosk/', '/skanirane-na-menu/', '/shop-pos/', '/biznes-softuer/'],
 };
@@ -1288,6 +1332,120 @@ const pages = [
     ]
   },
   {
+    "key": "facebookAds",
+    "lang": "bg",
+    "permalink": "/facebook-reklama/",
+    "title": "Реклама във Facebook и Instagram | PirinPixel",
+    "description": "Професионална настройка на реклама във Facebook и Instagram – аудитория, креативи, пиксел, оптимизация и отчет.",
+    "kicker": "Реклама в Meta",
+    "heading": "Достигнете до хората, които още не ви познават",
+    "intro": "Facebook и Instagram могат да се използват не само за публикации, но и за измерима реклама към конкретни аудитории. Създаваме кампанията според вашия продукт, география и следващо действие.",
+    "cta": "Започнете Meta кампания",
+    "sections": [
+      {
+        "heading": "Как се подготвя една Facebook кампания",
+        "paragraphs": [
+          "Първо определяме предлаганата услуга или продукт, целевата аудитория и желаното действие – обаждане, регистрация, резервация или покупка. След това подготовваме точните рекламни формати и посадъчената страница.",
+          "За по-добри резултати използваме ясна оферта, реални снимки или кратки видеа и конкретен призив към действие. Кампанията се насочва по локация, възраст, интереси и поведение, когато това е подходящо.",
+          "Преди публикуване проверяваме връзките, формите, телефона и проследяването на реални действия."
+        ]
+      },
+      {
+        "heading": "Пиксел, аудитории и повторно насочване",
+        "paragraphs": [
+          "Meta пикселът и събитията за посетители, добавяне в количка, изпратена форма или резервация позволяват анализ и повторно насочване към вече заинтересовани хора.",
+          "Разделяме аудиториите според интента: нови посетители, хора разглеждали конкретна услуга и вече контактували потенциални клиенти.",
+          "Поверителността и съгласията се настройват в рамките на Meta и закона за защита на личните данни."
+        ]
+      },
+      {
+        "heading": "Тестове, оптимизация и отчет",
+        "paragraphs": [
+          "Пускаме ограничен брой ясни варианта вместо хаотични рекламни копия. Сравняваме цена на запитване или продажба, качество на водещите и реално получени действия.",
+          "След тестовия период спираме слабото изпълнение, развиваме най-добрия креатив и поддържаме бюджета съобразен с валидните данни.",
+          "Добрата кампания не гарантира продажби самостоятелно. Резултатът зависи от офертата, цената, сайта, скоростта на отговора и качеството на самата рекламна творба."
+        ]
+      }
+    ],
+    "related": ["reviews", "googleAds", "contact"]
+  },
+  {
+    "key": "facebookAds",
+    "lang": "el",
+    "permalink": "/el/diafimiseis-facebook/",
+    "title": "Διαφήμιση στο Facebook και Instagram | PirinPixel",
+    "description": "Ρύθμιση καμπανιών Facebook και Instagram με στοχευμένες audiences, δημιουργικά, pixel, βελτιστοποίηση και αναφορές.",
+    "kicker": "Διαφήμιση Meta",
+    "heading": "Απευθυνθείτε σε ανθρώπους που δεν σας γνωρίζουν ακόμα",
+    "intro": "Το Facebook και το Instagram μπορούν να χρησιμοποιηθούν πέρα από τις οργανικές αναρτήσεις για μετρήσιμη προβολή σε συγκεκριμένες audiences.",
+    "cta": "Προγραμματίστε μια καμπάνια Meta",
+    "sections": [
+      {
+        "heading": "Πώς προετοιμάζεται μια καμπάνια Facebook",
+        "paragraphs": [
+          "Καθορίζουμε το προϊόν ή την υπηρεσία, το επιθυμητό κοινό και την επόμενη ενέργεια: τηλεφωνική επικοινωνία, φόρμα, κράτηση ή αγορά.",
+          "Χρησιμοποιούμε ρεαλιστικές φωτογραφίες ή σύντομα βίντεο, σαφές μήνυμα και συγκεκριμένο κάλεσμα προς δράση.",
+          "Πριν τη δημοσίευση ελέγχουμε το landing page, τις φόρμες, τα τηλέφωνα και τη σωστή μέτρηση των ενέργειων."
+        ]
+      },
+      {
+        "heading": "Pixel, audiences και remarketing",
+        "paragraphs": [
+          "Το Meta pixel καταγράφει συγκεκριμένες ενέργειες όπως επίσκεψη, φόρμα, κράτηση ή προϊόν στο καλάθι.",
+          "Οι audiences χωρίζονται ανάλογα με το ενδιαφέρον: νέοι επισκέπτες, ενδιαφερόμενοι για συγκεκριμένη υπηρεσία και επισκέπτες που έχουν ήδη επικοινωνήσει.",
+          "Η στρατηγική προσαρμόζεται στις ρυθμίσεις απορρήτου και στις απαιτήσεις αδειοδότησης της Meta."
+        ]
+      },
+      {
+        "heading": "Δοκιμές, βελτιστοποίηση και αναφορές",
+        "paragraphs": [
+          "Ελέγχουμε περιορισμένο αριθμό σαφών παραλλαγών αντί να τρέχουμε πολλές καμπάνιες χωρίς κοινό κριτήριο.",
+          "Η απόδοση αξιολογείται με πραγματικές επικοινωνίες ή πωλήσεις και δεν περιορίζεται σε likes ή προβολές.",
+          "Μετά τις δοκιμές σταματούν οι παθητικές παραλλαγές και ενισχύεται το περιεχόμενο που παράγει πραγματικές ενέργειες."
+        ]
+      }
+    ],
+    "related": ["reviews", "googleAds", "contact"]
+  },
+  {
+    "key": "facebookAds",
+    "lang": "en",
+    "permalink": "/en/facebook-advertising/",
+    "title": "Facebook and Instagram advertising | PirinPixel",
+    "description": "Plan and manage Facebook and Instagram campaigns with targeted audiences, creative formats, pixel tracking and clear reporting.",
+    "kicker": "Meta advertising",
+    "heading": "Reach people who do not know your business yet",
+    "intro": "Facebook and Instagram advertising can turn social media presence into measurable enquiries, bookings or sales.",
+    "cta": "Plan a Meta campaign",
+    "sections": [
+      {
+        "heading": "How to prepare a Facebook campaign",
+        "paragraphs": [
+          "We define the offer, target audience and required action: call, form submission, reservation or purchase.",
+          "The campaign uses relevant location, age and interest settings where appropriate, together with accurate images or video and a clear call to action.",
+          "Before launch, we check the landing page, forms, phone links and conversion tracking."
+        ]
+      },
+      {
+        "heading": "Pixel, audiences and remarketing",
+        "paragraphs": [
+          "Meta Pixel or the approved event setup can track visits, forms, bookings and cart activity.",
+          "Audiences can be separated by intent: new visitors, people viewing a specific service and people who already made contact.",
+          "Privacy settings and consent choices are handled within Meta’s advertising tools and relevant regulations."
+        ]
+      },
+      {
+        "heading": "Testing, optimisation and reporting",
+        "paragraphs": [
+          "We test a limited number of clear variations rather than spreading budget across disconnected campaigns.",
+          "Performance is reviewed through enquiries or sales, lead quality and meaningful actions rather than likes alone.",
+          "After the testing period, weak variations are paused and the strongest creative receives a stronger role."
+        ]
+      }
+    ],
+    "related": ["reviews", "googleAds", "contact"]
+  },
+  {
     "key": "hotelSocialMediaPack",
     "lang": "el",
     "permalink": "/el/hotel-social-media-pack/",
@@ -1319,6 +1477,255 @@ const pages = [
       "hotelWebsiteWorkbook",
       "contact"
     ]
+  },
+  {
+    "key": "googleAds",
+    "lang": "bg",
+    "permalink": "/google-reklama/",
+    "title": "Реклама в Google | Google Ads услуги",
+    "description": "Настройка и оптимизация на Google Ads кампании – ключови думи, обяви, конверсии, бюджет и отчет.",
+    "kicker": "Реклама в Google",
+    "heading": "Покажете услугата си на хората с активен търсещ намерение",
+    "intro": "Google Ads показва обявата, когато потребител търси конкретна услуга или продукт. Кампанията трябва да свърже точна ключова дума, уместна обява и подходяща страницата.",
+    "cta": "Започнете Google Ads кампания",
+    "sections": [
+      {
+        "heading": "Как изграждаме търсеща кампания",
+        "paragraphs": [
+          "Започва с проучване на думите, които клиентите използват преди да се обадят или да попълнят форма. Разделяме общите от прецизните търсения и добавяме минус думи, когато е необходимо.",
+          "Създаваме релевантни реклами с ясна оферта, посочени предимства и призив към действие. Всяка обява трябва да води към страница за съответната услуга или продукт.",
+          "Преди старта проверяваме измерването на обаждания, изпратени форми, резервации или поръчки."
+        ]
+      },
+      {
+        "heading": "Кампания, бюджет и география",
+        "paragraphs": [
+          "Бюджетът се задава по реален дневен лимит и се разпределя според цената и качеството на търсенията.",
+          "Географската настройка може да покрива град, област, цяла страна или избрани региони, от които идват потенциалните клиенти.",
+          "Кампанията се следи срещу разход и реални действия, а не само срещу число на кликове или показвания."
+        ]
+      },
+      {
+        "heading": "Оптимизация и отчет",
+        "paragraphs": [
+          "Спираме слабо изпълняващи се ключови думи, развиваме търсенията, които водят до запитвания, и поддържаме обявите актуални.",
+          "Тестовете включват заглавия, описания, крайни адреси и различни посочени предимства.",
+          "Резултатите се коригират при промяна на сезоните, клиентското търсене или офертата."
+        ]
+      }
+    ],
+    "related": ["reviews", "facebookAds", "contact"]
+  },
+  {
+    "key": "googleAds",
+    "lang": "el",
+    "permalink": "/el/diafimiseis-google/",
+    "title": "Διαφήμιση στην Google | Υπηρεσίες Google Ads",
+    "description": "Ρύθμιση και βελτιστοποίηση καμπανιών Google Ads με λέξεις-κλειδιά, αναγγελίες, μετρήσεις και αναφορές.",
+    "kicker": "Διαφήμιση στην Google",
+    "heading": "Εμφανιστείτε όταν οι πελάτες αναζητούν ενεργά τη λύση σας",
+    "intro": "Το Google Ads συνδέει την αναζήτηση με την κατάλληλη παρουσίαση της υπηρεσίας ή του προϊόντος σας.",
+    "cta": "Ξεκινήστε καμπάνια Google Ads",
+    "sections": [
+      {
+        "heading": "Πώς χτίζεται μια καμπάνια αναζήτησης",
+        "paragraphs": [
+          "Επιλέγουμε λέξεις-κλειδιά που χρησιμοποιούν οι πελάτες πριν επικοινωνήσουν. Διαχωρίζουμε γενικές από εξειδικευμένες αναζητήσεις και περιορίζουμε μη σχετικές εμφανίσεις.",
+          "Οι αναγγελίες περιγράφουν την πραγματική προσφορά και οδηγούν σε κατάλληλη σελίδα για την υπηρεσία.",
+          "Προτού ξεκινήσει η καμπάνια, ορίζουμε μετρήσεις για κλήσεις, φόρμες, κρατήσεις ή παραγγελίες."
+        ]
+      },
+      {
+        "heading": "Προϋπολογισμός, γεωγραφία και φάσεις",
+        "paragraphs": [
+          "Το ημερήσιο όριο και η κατανομή του budget βασίζονται στις λέξεις και στις πραγματικές ευκαιρίες.",
+          "Η γεωγραφική στόχευση μπορεί να καλύπτει πόλη, περιφέρεια, χώρα ή επιλεγμένες περιοχές.",
+          "Η απόδοση ελέγχεται με πραγματικές επικοινωνίες ή πωλήσεις, όχι μόνο με κλικ."
+        ]
+      },
+      {
+        "heading": "Βελτιστοποίηση και αναφορές",
+        "paragraphs": [
+          "Αναλύουμε τις αναζητήσεις, προσαρμόζουμε τις λέξεις και δοκιμάζουμε τίτλους και περιγραφές.",
+          "Σταματούν οι όροι που δεν παράγουν ενδιαφέρον και ενισχύονται οι όροι που οδηγούν σε ενέργειες.",
+          "Οι αλλαγές στα αποτελέσματα σχετίζονται με τη σεζόν, την προσφορά και την ανταγωνιστικότητα."
+        ]
+      }
+    ],
+    "related": ["reviews", "facebookAds", "contact"]
+  },
+  {
+    "key": "googleAds",
+    "lang": "en",
+    "permalink": "/en/google-advertising/",
+    "title": "Google advertising | Google Ads services",
+    "description": "Set up and optimise Google Ads campaigns with focused keywords, useful ad copy, conversion tracking and clear reporting.",
+    "kicker": "Google advertising",
+    "heading": "Appear when customers are actively searching for a solution",
+    "intro": "Google Ads connects high-intent search queries with a relevant description of your service or product.",
+    "cta": "Start a Google Ads campaign",
+    "sections": [
+      {
+        "heading": "How a search campaign is built",
+        "paragraphs": [
+          "We research words used by customers before they contact or place an order. Broad searches are separated from specific buying intent.",
+          "Ads present the real offer and lead to the relevant service or product page.",
+          "Before launch, we define conversion events for calls, forms, bookings or orders."
+        ]
+      },
+      {
+        "heading": "Budget, location and campaign structure",
+        "paragraphs": [
+          "A daily limit is assigned to groups of search terms according to their opportunity and performance.",
+          "The location can cover a city, region, country or selected customer areas.",
+          "Success is reviewed through the quality of enquiries or sales, not clicks alone."
+        ]
+      },
+      {
+        "heading": "Optimisation and reporting",
+        "paragraphs": [
+          "Search terms are reviewed, negative terms are added and ad copy is tested.",
+          "Low-value traffic is reduced while terms that generate meaningful actions receive a stronger role.",
+          "Seasonality, offer changes and local competition are considered in the ongoing review."
+        ]
+      }
+    ],
+    "related": ["reviews", "facebookAds", "contact"]
+  },
+  {
+    "key": "appSupport",
+    "lang": "bg",
+    "permalink": "/poddrizhka-na-prilozheniya/",
+    "title": "Поддръжка на уебсайтове и приложения | PirinPixel",
+    "description": "Техническа поддръжка, обновления, резервни копия, наблюдение, корекции и развитие на уебсайтове и приложения.",
+    "kicker": "Поддръжка и развитие",
+    "heading": "Поддържайте уебсайта или приложението си сигурно и актуално",
+    "intro": "Поддръжката включва наблюдение, актуализации, резервни копия и бърза реакция при грешки или промени в ежедневната работа.",
+    "cta": "Поговорете за поддръжка",
+    "sections": [
+      {
+        "heading": "Редовни проверки и актуализации",
+        "paragraphs": [
+          "Проверяваме работата на страниците, формите, входните страници, базата данни и свързаните външни услуги.",
+          "Актуализациите се планират и изпълняват без ненужен риск за работещите функции.",
+          "При промяна в платформата или бизнес процеса се прилагат контролирани корекции и се прави тест."
+        ]
+      },
+      {
+        "heading": "Резервни копия, сигурност и възстановяване",
+        "paragraphs": [
+          "Определяме подходящ график за резервни копия на файлове, база данни и конфигурации.",
+          "При инцидент първо се ограничават рисковете, след което се възстановява работеща версия."
+        ]
+      },
+      {
+        "heading": "Мониторинг и ранно откриване на проблеми",
+        "paragraphs": [
+          "Следим достъпността на уебсайта и критичните процеси: начална страница, регистрирани форми, вход в администраторския панел и свързани външни услуги.",
+          "При бавен отговор или недостъпност получаваме уведомление и проверяваме къде е проблемът – хостинг, домейн, база данни, сертификат или външен интеграционен слой.",
+          "Мониторингът е настроен според критичността на системата. При поддържаната услуга се определят адреси, честота на проверките и начинът за уведомяване."
+        ]
+      },
+      {
+        "heading": "Новите функции и малките корекции",
+        "paragraphs": [
+          "Поддръжката може да включва промени на текстове, форми, отчети, роли или процеси.",
+          "По-големите функционални добавки се разпределят на отделни етапи с ясно тестове и приемане.",
+          "Целта е системата да се развива постепенно и да остане лесна за поддръжка."
+        ]
+      }
+    ],
+    "related": ["software", "businessSoftware", "contact"]
+  },
+  {
+    "key": "appSupport",
+    "lang": "el",
+    "permalink": "/el/synthirisi-epharmogon/",
+    "title": "Υποστήριξη ιστοσελίδων και εφαρμογών | PirinPixel",
+    "description": "Τεχνική υποστήριξη, ενημερώσεις, αντίγραφα ασφαλείας, έλεγχο σφαλμάτων και ανάπτυξη εφαρμογών.",
+    "kicker": "Υποστήριξη και εξέλιξη",
+    "heading": "Κρατήστε την ιστοσελίδα ή την εφαρμογή ασφαλή και ενημερωμένη",
+    "intro": "Η υποστήριξη περιλαμβάνει έλεγχο λειτουργίας, ενημερώσεις, αντίγραφα ασφαλείας και γρήγορη αντιμετώπιση προβλημάτων.",
+    "cta": "Συζητήστε την υποστήριξη",
+    "sections": [
+      {
+        "heading": "Τακτικοί έλεγχοι και ενημερώσεις",
+        "paragraphs": [
+          "Ελέγχουμε τις σελίδες, τις φόρμες, τη βάση δεδομένων και τις συνδεδεμένες υπηρεσίες.",
+          "Οι ενημερώσεις προγραμματίζονται χωρίς να διαταράσσουν τις λειτουργίες που δουλεύουν ήδη.",
+          "Οι αλλαγές δοκιμάζονται πριν ενεργοποιηθούν για τους τελικούς χρήστες."
+        ]
+      },
+      {
+        "heading": "Αντίγραφα, ασφάλεια και αποκατάσταση",
+        "paragraphs": [
+          "Ορίζουμε σωστό πρόγραμμα αντιγράφων για αρχεία, βάση δεδομένων και ρυθμίσεις.",
+          "Σε περίπτωση προβλήματος περιορίζουμε τον κίνδυνο και επαναφέρουμε μια δοκιμασμένη έκδοση."
+        ]
+      },
+      {
+        "heading": "Παρακολούθηση και έγκαιρος εντοπισμός",
+        "paragraphs": [
+          "Παρακολουθούμε τη διαθεσιμότητα και τις κρίσιμες λειτουργίες, όπως την αρχική σελίδα, τις φόρμες, τον πίνακα διαχείρισης και τις συνδεδεμένες υπηρεσίες.",
+          "Λαμβάνουμε ειδοποίηση για μη διαθέσιμη σελίδα ή αργή απόκριση και ελέγχουμε hosting, domain, βάση δεδομένων, πιστοποιητικό και εξωτερικές ενσωματώσεις.",
+          "Η παρακολούθηση προσαρμόζεται στην σημαντικότητα του συστήματος και καθορίζει ποιοι έλεγχοι εκτελούνται και πώς λαμβάνονται οι ειδοποιήσεις."
+        ]
+      },
+      {
+        "heading": "Νέες λειτουργίες και διορθώσεις",
+        "paragraphs": [
+          "Η υποστήριξη μπορεί να περιλαμβάνει κείμενα, φόρμες, αναφορές, δικαιώματα και επιχειρησιακές ροές.",
+          "Οι μεγαλύτερες λειτουργίες χωρίζονται σε σαφείς εργασίες, έλεγχο και αποδοχή.",
+          "Το σύστημα εξελίσσεται με ελεγχόμενο τρόπο και μένει εύκολο στη συντήρηση."
+        ]
+      }
+    ],
+    "related": ["software", "businessSoftware", "contact"]
+  },
+  {
+    "key": "appSupport",
+    "lang": "en",
+    "permalink": "/en/application-support/",
+    "title": "Website and application support | PirinPixel",
+    "description": "Technical support, updates, backups, monitoring, fixes and continued development for websites and business applications.",
+    "kicker": "Support and development",
+    "heading": "Keep your website or application secure and up to date",
+    "intro": "Application support covers monitoring, updates, backups and a fast response to errors or changing business requirements.",
+    "cta": "Discuss ongoing support",
+    "sections": [
+      {
+        "heading": "Regular checks and updates",
+        "paragraphs": [
+          "We review pages, forms, databases and connected services to identify issues that affect daily use.",
+          "Updates are planned and tested so existing functions are not put at unnecessary risk.",
+          "Platform or workflow changes are delivered as controlled edits with a clear testing step."
+        ]
+      },
+      {
+        "heading": "Backups, security and recovery",
+        "paragraphs": [
+          "A suitable schedule protects files, database content and configuration settings.",
+          "An incident is first contained, then followed by recovery to a tested working version."
+        ]
+      },
+      {
+        "heading": "Monitoring and early problem detection",
+        "paragraphs": [
+          "We monitor availability and critical workflows such as the homepage, contact forms, administration login and connected external services.",
+          "When a page is slow or unavailable, we receive an alert and check hosting, domain, database, certificates or third-party integrations.",
+          "Monitoring is configured according to system criticality, including check frequency and the notification method."
+        ]
+      },
+      {
+        "heading": "Fixes and new functions",
+        "paragraphs": [
+          "Support can include text changes, forms, reports, permissions and operational workflows.",
+          "Larger features are divided into clear stages with implementation, testing and approval.",
+          "The goal is steady improvement without making the system harder to maintain."
+        ]
+      }
+    ],
+    "related": ["software", "businessSoftware", "contact"]
   }
 ];
 

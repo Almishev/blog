@@ -20,6 +20,7 @@ const expectedBgRoutes = [
   '/software/', '/pirinpixel-hotel/', '/restaurant-pos/', '/kiosk/',
   '/skanirane-na-menu/', '/shop-pos/', '/biznes-softuer/', '/za-biznesa/',
   '/hotel-marketing-plan/', '/hotel-website-workbook/', '/hotel-social-media-pack/',
+  '/facebook-reklama/', '/google-reklama/', '/poddrizhka-na-prilozheniya/',
 ];
 
 for (const route of expectedBgRoutes) {

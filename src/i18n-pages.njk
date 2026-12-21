@@ -57,8 +57,8 @@ eleventyComputed:
   {% endfor %}
 
   {% if localized.related %}
-  <nav class="i18n-related" aria-label="{% if lang == 'el' %}Σχετικές σελίδες{% else %}Related pages{% endif %}">
-    <h2>{% if lang == 'el' %}Σχετικές σελίδες{% else %}Explore more{% endif %}</h2>
+  <nav class="i18n-related" aria-label="{% if lang == 'el' %}Σχετικές σελίδες{% elif lang == 'bg' %}Свързани страници{% else %}Related pages{% endif %}">
+    <h2>{% if lang == 'el' %}Σχετικές σελίδες{% elif lang == 'bg' %}Разгледайте още{% else %}Explore more{% endif %}</h2>
     <ul class="i18n-card-grid">
       {% for relatedKey in localized.related %}
       <li>

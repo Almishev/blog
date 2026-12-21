@@ -175,29 +175,26 @@
   margin-bottom: 1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  body.dark-mode .i18n-profile h2 {
-    color: #fff;
-  }
+body.dark-mode .i18n-profile h2,
+body.dark-mode .i18n-section h2,
+body.dark-mode .i18n-related h2,
+body.dark-mode .i18n-contact-cta h2 {
+  color: #fff;
+}
 
-  body.dark-mode .i18n-section h2,
-  body.dark-mode .i18n-related h2 {
-    color: #fff;
-  }
+body.dark-mode .i18n-contact-cta {
+  background: #242424;
+}
 
-  body.dark-mode .i18n-contact-cta {
-    background: #242424;
-  }
+body.dark-mode .i18n-card {
+  background: #2C394B;
+  color: #fff;
+}
 
-  body.dark-mode .i18n-card {
-    background: #2C394B;
-    color: #fff;
-  }
-
-  body.dark-mode .i18n-card h3,
-  body.dark-mode .i18n-card p {
-    color: #fff;
-  }
+body.dark-mode .i18n-card h2,
+body.dark-mode .i18n-card h3,
+body.dark-mode .i18n-card p {
+  color: #fff;
 }
 
 @media (max-width: 48rem) {
