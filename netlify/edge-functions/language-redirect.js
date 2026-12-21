@@ -2,7 +2,7 @@ const supportedLanguages = new Set(["bg", "el", "en"]);
 
 export default async (request, context) => {
   const requestUrl = new URL(request.url);
-  if (requestUrl.pathname !== "/" || !["GET", "HEAD"].includes(request.method)) {
+  if (requestUrl.pathname !== "/" || request.method !== "GET") {
     return;
   }
 
@@ -33,5 +33,5 @@ export default async (request, context) => {
 
 export const config = {
   path: "/",
-  method: ["GET", "HEAD"],
+  method: ["GET"],
 };
