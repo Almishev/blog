@@ -4,6 +4,15 @@
 const navbarMenu = document.querySelector("#navigation #navbar-menu");
 const hamburgerMenu = document.querySelector("#navigation .hamburger-menu");
 
+document.querySelectorAll("#navigation .language-switcher a[lang]").forEach(function(languageLink) {
+    languageLink.addEventListener('click', function() {
+        const language = languageLink.getAttribute('lang');
+        const secureAttribute = window.location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = 'pirinpixel_language=' + encodeURIComponent(language) +
+            '; Max-Age=31536000; Path=/; SameSite=Lax' + secureAttribute;
+    });
+});
+
 hamburgerMenu.addEventListener('click', function() {
     const isNavOpen = navbarMenu.classList.contains("open");
     if (!isNavOpen) {
